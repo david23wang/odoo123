@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_safetyguardmain_task_form" model="ir.ui.view">
+            <field name="name">safetyguardmain.task.form</field>
+            <field name="model">safetyguardmain.task</field>
+            <field name="arch" type="xml">
+                <form string="Job">
+                    <header/> <!-- inherited in other module -->
+                    <sheet>
+                        <div class="oe_button_box" name="button_box"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" widget="text" placeholder="e.g. Sales Manager"/>
+                            </h1>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="view_safetyguardmain_task_tree" model="ir.ui.view">
+            <field name="name">safetyguardmain.task.list</field>
+            <field name="model">safetyguardmain.task</field>
+            <field name="arch" type="xml">
+                <list string="task" >
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+     
+
+
+
+        <record id="action_safetyguardmain_task" model="ir.actions.act_window">
+            <field name="name">task</field>
+            <field name="res_model">safetyguardmain.task</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                   
+                </p>
+               
+            </field>
+        </record>
+
+    </data>
+</odoo>

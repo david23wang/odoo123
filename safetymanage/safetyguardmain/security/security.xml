@@ -1,0 +1,27 @@
+<odoo>
+
+    <record model="res.groups.privilege" id="res_groups_privilege_safetyguard">
+        <field name="name">Safety Manage</field>
+        <field name="sequence">9</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+
+    <record id="group_safetyguard_user" model="res.groups">
+        <field name="name">Officer: Manage all safetyguard</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_safetyguard"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+        <field name="comment"></field>
+    </record>
+
+    <record id="group_safetyguard_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field name="comment">The user will have access to manager.</field>
+        <field name="privilege_id" ref="res_groups_privilege_safetyguard"/>
+        <field name="implied_ids" eval="[(4, ref('group_safetyguard_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

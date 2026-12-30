@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_plantp_document">
+        <t t-call="web.html_container">                
+
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page"      >
+                            <!-- 水印 -->
+                       
+
+
+                        <h3 class="text-center">施工计划集</h3>
+
+                       <div class="row mt-0">
+                            <div class="col-2" >
+                                
+                                
+                                <div class="text-left" ><span t-field="o.date_start"/>-<span t-field="o.date"/></div>
+                            </div>
+                            <div class="col-8"></div>
+             
+                            <div class="col-2 text-center" >
+                                
+                                <div>
+                                    <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=300&amp;height=70' % (o.planno or '')"
+                                         style="width:150px;height:35px;display:block;margin-left:auto;"/>
+                                </div>
+                                <div class="text-left" >计划集编码：<span t-field="o.planno"/></div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- 目录 -->
+                    <h5 class="mt-3">目录</h5>
+
+                    <table class="table table-sm table-bordered">
+                         <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>施工计划编号</th>
+
+                                    <th>项目部</th>
+                                    <th>主体单位</th>
+
+                                    <th>施工时间</th>
+                                    <th></th>
+
+                                </tr>
+                            </thead>
+                        <tbody>
+                            <t t-foreach="o.plan_ids" t-as="line">
+                                <tr>
+                                    <td><span t-out="line_index + 1"/></td>
+                                    <td><span t-field="line.constructionplanno"/></td>
+                                    <td><span t-field="line.regional_project_office_id"/></td>
+                                    <td><span t-field="line.Responsible_id"/></td>
+
+                                    <td><span t-field="line.construction_date"/></td>
+
+                                    <td><span t-field="line.construction_date_week"/></td>
+                                </tr>
+                            </t>
+                           
+                        </tbody>
+                    </table>
+
+
+                
+                     <p style="page-break-before:always;"/>
+                     <!-- 审批明细  -->
+                    <h5 class="mt-3">审批明细</h5>
+
+                    <table class="table table-sm table-bordered">
+                         <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>节点</th>
+
+                                    <th>审批状态</th>
+                                    <th>意见</th>
+
+                                    <th>签名</th>
+                                    <th>审批时间</th>
+
+                                </tr>
+                            </thead>
+                        <tbody>
+                            <t t-foreach="o.plantpauditline_ids" t-as="line">
+                                <tr>
+                                    <td><span t-out="line_index + 1"/></td>
+                                    <td><span t-field="line.nodename"/></td>
+                                    <td><span t-field="line.auitstate"/></td>
+                                    <td><span t-field="line.auittxt" t-options='{"widget": "html"}'/></td>
+                                    <td>
+                                        <span t-if="line.signature" t-field="line.signature"
+                                              t-options='{"widget": "image", "size": [128, 128]}'/>
+                                    </td>
+                                    <td><span t-field="line.create_date" t-options='{"widget": "datetime"}'/></td>
+                                                                    </tr>
+                            </t>
+                           
+                        </tbody>
+                    </table>
+                    <p style="page-break-before:always;"/>
+                     <!-- 下面打印计划 -->
+                    <t t-foreach="o.plan_ids" t-as="childdoc">
+                        <t t-call="safetyguardmain.child_plan_template"/>
+
+                   
+                    </t>
+
+
+
+                  <div class="footer">
+                        <div class="row">
+                            <div class="col-6">
+                                <span t-field="o.company_id.name"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                第 <span class="page"/> 页 / 共 <span class="topage"/> 页
+                            </div>
+                        </div>
+                    </div>
+              
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <!-- QWeb 模板 -->
+
+
+
+
+</odoo>

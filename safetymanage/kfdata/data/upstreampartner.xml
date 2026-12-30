@@ -1,0 +1,77 @@
+<odoo>
+    <data noupdate="1">
+   <!-- 本部分是公司上家信息，测试数据＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝ -->
+
+<record id="upstream_partner_category_main" model="res.partner.category">
+    <field name="name">上家</field>
+    <field name="color" eval="2"/>
+</record> 
+
+   <!-- 1. 上海高铁段（常州车间） -->
+<record id="upstream_partner_1" model="res.partner">
+    <field name="name">上海高铁段（常州车间）</field>
+    <field name="category_id" eval="[Command.set([ref('upstream_partner_category_main')])]"/>
+    <field name="street">常州车间</field>
+    <field name="city">常州</field>
+    <field name="state_id" ref="base.state_cn_JS"/>
+    <field name="country_id" ref="base.cn"/>
+    <field name="private_partner_type_2" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="is_company" eval="True"/>
+    <field name="vat">000000000000000000</field>
+</record>
+<record id="upstream_partner_1_001" model="res.partner">
+    <field name="name">张伟</field>
+    <field name="email">zhang.wei@example.com</field>
+    <field name="phone">(555)-694-8101</field>
+    <field name="parent_id" ref="upstream_partner_1"/>
+    <field name="private_partner_first_contact" eval="True"/>
+</record>
+
+<!-- 2. 上海工务段 (张家港车间) -->
+<record id="upstream_partner_2" model="res.partner">
+    <field name="name">上海工务段（张家港车间）</field>
+    <field name="category_id" eval="[Command.set([ref('upstream_partner_category_main')])]"/>
+    <field name="street">张家港车间</field>
+    <field name="city">张家港</field>
+    <field name="state_id" ref="base.state_cn_JS"/>
+    <field name="country_id" ref="base.cn"/>
+    <field name="private_partner_type_2" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="is_company" eval="True"/>
+    <field name="vat">000000000000000000</field>
+</record>
+<record id="upstream_partner_2_001" model="res.partner">
+    <field name="name">李娜</field>
+    <field name="email">li.na@example.com</field>
+    <field name="phone">(555)-694-8202</field>
+    <field name="parent_id" ref="upstream_partner_2"/>
+    <field name="private_partner_first_contact" eval="True"/>
+</record>
+
+<!-- 3. 徐州工务段（徐兰高速线桥车间） -->
+<record id="upstream_partner_3" model="res.partner">
+    <field name="name">徐州工务段（徐兰高速线桥车间）</field>
+    <field name="category_id" eval="[Command.set([ref('upstream_partner_category_main')])]"/>
+    <field name="street">徐兰高速线桥车间</field>
+    <field name="city">徐州</field>
+    <field name="state_id" ref="base.state_cn_JS"/>
+    <field name="country_id" ref="base.cn"/>
+    <field name="private_partner_type_2" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="is_company" eval="True"/>
+    <field name="vat">000000000000000000</field>
+</record>
+<record id="upstream_partner_3_001" model="res.partner">
+    <field name="name">王强</field>
+    <field name="email">wang.qiang@example.com</field>
+    <field name="phone">(555)-694-8303</field>
+    <field name="parent_id" ref="upstream_partner_3"/>
+    <field name="private_partner_first_contact" eval="True"/>
+</record>
+
+    </data>
+</odoo>
+
+
+

@@ -1,0 +1,450 @@
+<odoo>
+    <data noupdate="1">
+  <!-- 公司本部 -->
+<!-- 公司领导 -->
+    <record id="partner_0" model="res.partner">
+        <field name="name">王长明</field>
+        <field name="phone">15800000000</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+
+    </record>
+    <record id="emp_0" model="hr.employee">
+        <field name="name">王长明</field>
+        <field name="work_contact_id" ref="partner_0"/>
+        <field name="department_id" ref="dep_1"/>
+        <field name="sex">male</field>
+                <field name="int_display_postion">0</field>
+
+    </record>
+
+      <record id="partner_1" model="res.partner">
+        <field name="name">张亚东</field>
+        <field name="phone">15800000000</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+
+    </record>
+    <record id="emp_1" model="hr.employee">
+        <field name="name">张亚东</field>
+        <field name="work_contact_id" ref="partner_1"/>
+        <field name="department_id" ref="dep_1"/>
+        <field name="sex">male</field>
+                <field name="int_display_postion">5</field>
+
+    </record>  
+  <record id="partner_1" model="res.partner">
+        <field name="name">张亚东</field>
+        <field name="phone">15700000000</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+
+    </record>
+    <record id="emp_1" model="hr.employee">
+        <field name="name">张亚东</field>
+        <field name="work_contact_id" ref="partner_1"/>
+        <field name="department_id" ref="dep_1"/>
+        <field name="sex">male</field>
+    </record>
+
+
+
+<!-- 项目部 -->
+     <!-- 金华：高灿 -->
+    <record id="partner_project_1" model="res.partner">
+        <field name="name">高灿</field>
+        <field name="phone">13554354531</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+    </record>
+    <record id="emp_project_1" model="hr.employee">
+        <field name="name">高灿</field>
+        <field name="work_contact_id" ref="partner_project_1"/>
+        <field name="department_id" ref="dep_5"/>
+        <field name="sex">male</field>
+    </record>
+
+    <!-- 上海：余磊 -->
+    <record id="partner_project_2" model="res.partner">
+        <field name="name">余磊</field>
+        <field name="phone">18600299625</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+    </record>
+    <record id="emp_project_2" model="hr.employee">
+        <field name="name">余磊</field>
+        <field name="work_contact_id" ref="partner_project_2"/>
+        <field name="department_id" ref="dep_5"/>
+        <field name="sex">male</field>
+    </record>
+
+    <!-- 淮安：施文杰 -->
+    <record id="partner_project_3" model="res.partner">
+        <field name="name">施文杰</field>
+        <field name="phone">13854450644</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+    </record>
+    <record id="emp_project_3" model="hr.employee">
+        <field name="name">施文杰</field>
+        <field name="work_contact_id" ref="partner_project_3"/>
+        <field name="department_id" ref="dep_5"/>
+        <field name="sex">male</field>
+    </record>
+
+    <!-- 合肥：郭轲 -->
+    <record id="partner_project_4" model="res.partner">
+        <field name="name">郭轲</field>
+        <field name="phone">18905526673</field>
+        <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00002.png"/>
+        <field name="private_partner_type_2" eval="False"/>
+        <field name="private_partner_type_1" eval="True"/>
+        <field name="private_partner_type_0" eval="False"/>
+        <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+        <field name="parent_id" ref="base.main_partner"/>
+    </record>
+    <record id="emp_project_4" model="hr.employee">
+        <field name="name">郭轲</field>
+        <field name="work_contact_id" ref="partner_project_4"/>
+        <field name="department_id" ref="dep_5"/>
+        <field name="sex">male</field>
+    </record>
+
+
+
+<!-- 上海项目部 -->
+<!-- 王守印 -->
+<record id="partner_11" model="res.partner">
+    <field name="name">王守印</field>
+    <field name="phone">15649996527</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_11" model="hr.employee">
+    <field name="name">王守印</field>
+    <field name="work_contact_id" ref="partner_11"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 邓浩 -->
+<record id="partner_12" model="res.partner">
+    <field name="name">邓浩</field>
+    <field name="phone">18771326416</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_12" model="hr.employee">
+    <field name="name">邓浩</field>
+    <field name="work_contact_id" ref="partner_12"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 张帅 -->
+<record id="partner_13" model="res.partner">
+    <field name="name">张帅</field>
+    <field name="phone">17691075561</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_13" model="hr.employee">
+    <field name="name">张帅</field>
+    <field name="work_contact_id" ref="partner_13"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 李杜希 -->
+<record id="partner_14" model="res.partner">
+    <field name="name">李杜希</field>
+    <field name="phone">17364063253</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_14" model="hr.employee">
+    <field name="name">李杜希</field>
+    <field name="work_contact_id" ref="partner_14"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 方万强 -->
+<record id="partner_15" model="res.partner">
+    <field name="name">方万强</field>
+    <field name="phone">18971252652</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_15" model="hr.employee">
+    <field name="name">方万强</field>
+    <field name="work_contact_id" ref="partner_15"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 段翔 -->
+<record id="partner_16" model="res.partner">
+    <field name="name">段翔</field>
+    <field name="phone">13193893868</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_16" model="hr.employee">
+    <field name="name">段翔</field>
+    <field name="work_contact_id" ref="partner_16"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 陈泰清 -->
+<record id="partner_17" model="res.partner">
+    <field name="name">陈泰清</field>
+    <field name="phone">13603769883</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_17" model="hr.employee">
+    <field name="name">陈泰清</field>
+    <field name="work_contact_id" ref="partner_17"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 赖学龙 -->
+<record id="partner_18" model="res.partner">
+    <field name="name">赖学龙</field>
+    <field name="phone">13973309409</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_18" model="hr.employee">
+    <field name="name">赖学龙</field>
+    <field name="work_contact_id" ref="partner_18"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 文冬冬 -->
+<record id="partner_19" model="res.partner">
+    <field name="name">文冬冬</field>
+    <field name="phone">18792969959</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_19" model="hr.employee">
+    <field name="name">文冬冬</field>
+    <field name="work_contact_id" ref="partner_19"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 杨智国 -->
+<record id="partner_20" model="res.partner">
+    <field name="name">杨智国</field>
+    <field name="phone">13109433694</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_20" model="hr.employee">
+    <field name="name">杨智国</field>
+    <field name="work_contact_id" ref="partner_20"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 陈仁松 -->
+<record id="partner_21" model="res.partner">
+    <field name="name">陈仁松</field>
+    <field name="phone">18975356618</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_21" model="hr.employee">
+    <field name="name">陈仁松</field>
+    <field name="work_contact_id" ref="partner_21"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 高文涛 -->
+<record id="partner_22" model="res.partner">
+    <field name="name">高文涛</field>
+    <field name="phone">13703946725</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_22" model="hr.employee">
+    <field name="name">高文涛</field>
+    <field name="work_contact_id" ref="partner_22"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 吕文杰 -->
+<record id="partner_23" model="res.partner">
+    <field name="name">吕文杰</field>
+    <field name="phone">18009226418</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_23" model="hr.employee">
+    <field name="name">吕文杰</field>
+    <field name="work_contact_id" ref="partner_23"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 郑智文 -->
+<record id="partner_24" model="res.partner">
+    <field name="name">郑智文</field>
+    <field name="phone">18639707311</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_24" model="hr.employee">
+    <field name="name">郑智文</field>
+    <field name="work_contact_id" ref="partner_24"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+
+<!-- 施文杰 -->
+<record id="partner_25" model="res.partner">
+    <field name="name">施文杰</field>
+    <field name="phone">1385445064</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/avatar/00001.png"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+    <field name="parent_id" ref="res_partner_emp_0"/>
+</record>
+<record id="employee_25" model="hr.employee">
+    <field name="name">施文杰</field>
+    <field name="work_contact_id" ref="partner_25"/>
+    <field name="department_id" ref="dep_6"/>
+    <field name="sex">male</field>
+</record>
+<!-- 合肥项目部 -->
+
+<!-- 
+<record id="partner_heifei_0" model="res.partner">
+    <field name="name">合肥员工</field>
+    <field name="email">zhang.wei@example.com</field>
+    <field name="phone">(555)-694-8101</field>
+    <field name="image_1920" type="bytes" file="kfdata/static/image/11"/>
+    <field name="private_partner_type_2" eval="False"/>
+    <field name="private_partner_type_1" eval="True"/>
+    <field name="private_partner_type_0" eval="False"/>
+    <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+
+
+    <field name="parent_id" ref="res_partner_emp_1"/>
+
+</record>
+<record id="employee_heifei_20" model="hr.employee">
+    <field name="name">合肥员工</field>
+    
+    <field name="work_contact_id" ref="partner_heifei_0"/>
+    
+    <field name="department_id" ref="dep_6"/>
+
+    <field name="sex">male</field>
+</record>
+
+ -->
+
+
+
+
+
+
+    </data>
+</odoo>
+
+
+

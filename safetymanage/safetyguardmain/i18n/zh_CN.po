@@ -1,0 +1,417 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* safetyguardmain
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 07:23+0000\n"
+"PO-Revision-Date: 2026-12-10 07:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: safetyguardmain
+#: model:ir.actions.report,print_report_name:safetyguardmain.action_report_safetyguardmain_actiontask
+msgid "'安全检查任务-%s' % (object.code or object.name)"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.report_actiontask_document
+msgid "<strong>标题：</strong>"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.report_actiontask_document
+msgid "<strong>编码：</strong>"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_res_config_settings__safety_api_url
+msgid "API URL"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__active
+msgid "Active"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:res.groups,name:safetyguardmain.group_safetyguard_manager
+msgid "Administrator"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_filter
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_form
+msgid "Archived"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontask__state__cancelled
+msgid "Cancelled"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.module.module,summary:base.module_safetyguardmain
+msgid "Centralize Safety Management information"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model,name:safetyguardmain.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设定"
+
+#. module: safetyguardmain
+#: model:ir.ui.menu,name:safetyguardmain.menu_safety_configuration
+msgid "Configuration"
+msgstr "配置"
+
+#. module: safetyguardmain
+#: model:ir.ui.menu,name:safetyguardmain.menu_config_2
+msgid "Configuration 1"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__create_uid
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__create_uid
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__create_date
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__create_date
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__display_name
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__display_name
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontask__state__done
+msgid "Done"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontask__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.ui.menu,name:safetyguardmain.menu_config_1
+msgid "Employee"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_res_config_settings__id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__id
+msgid "ID"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.res_config_settings_view_form
+msgid "Info"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_form
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_task_form
+msgid "Job"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_filter
+msgid "Job Position"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_filter
+msgid "Jobs"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__write_uid
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__write_uid
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__write_date
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__write_date
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_task__name
+msgid "Leads"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.actions.act_window,help:safetyguardmain.action_safetyguardmain_task2
+msgid "Let's create a"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:res.groups.privilege,placeholder:safetyguardmain.res_groups_privilege_safetyguard
+msgid "No"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:res.groups,name:safetyguardmain.group_safetyguard_user
+msgid "Officer: Manage all safetyguard"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.res_config_settings_view_form
+msgid "Paramenter"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_res_config_settings__pay_invoices_online1
+msgid "Pay Invoices Online1"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontask__state__running
+msgid "Running"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:res.groups.privilege,name:safetyguardmain.res_groups_privilege_safetyguard
+msgid "Safety Manage"
+msgstr "安全管理"
+
+#. module: safetyguardmain
+#: model:ir.ui.menu,name:safetyguardmain.menu_safety_root
+msgid "Safety Management"
+msgstr "安全管理"
+
+#. module: safetyguardmain
+#: model:ir.model,name:safetyguardmain.model_safetyguardmain_actiontask
+msgid "Safety Management Task"
+msgstr "基础"
+
+#. module: safetyguardmain
+#: model:ir.ui.menu,name:safetyguardmain.menu_safety_main
+msgid "Safety Management main"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.actions.server,name:safetyguardmain.ir_cron_inspect_routinesafety_ir_actions_server
+msgid "Safety: routine safety inspection"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.module.module,shortdesc:base.module_safetyguardmain
+msgid "Safetyguardmain"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.actions.act_window,name:safetyguardmain.safetymanage_config_settings_action
+msgid "Settings"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__state
+msgid "Status"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.constraint,message:safetyguardmain.constraint_safetyguardmain_actiontask_code_uniq
+msgid "The  code must be unique."
+msgstr ""
+
+#. module: safetyguardmain
+#: model:res.groups,comment:safetyguardmain.group_safetyguard_manager
+msgid "The user will have access to manager."
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_form
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_task_form
+msgid "e.g. Sales Manager"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.res_config_settings_view_form
+msgid "paramenter of Safetymanage"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.res_config_settings_view_form
+msgid "safetyguardmain"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model,name:safetyguardmain.model_safetyguardmain_task
+msgid "safetyguardmain.task"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.actions.act_window,name:safetyguardmain.action_safetyguardmain_task
+#: model:ir.ui.menu,name:safetyguardmain.menu_safety_sub1
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_task_tree
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_tree
+msgid "task"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.ui.menu,name:safetyguardmain.menu_safety_sub2
+msgid "task2"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontask__actiontype__manual
+msgid "主动"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontaskline__actiontype__2
+msgid "人－劳务人员"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontaskline__actiontype__1
+msgid "人－职工"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__work_note
+msgid "作业备注"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__company_id
+msgid "公司"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__description
+msgid "内容"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.actions.act_window,name:safetyguardmain.action_safetyguardmain_task2
+msgid "台账1"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__employee_id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__hrudfcatform_id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__partner_id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__partnerudfcatform_id
+msgid "姓名"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.actions.report,name:safetyguardmain.action_report_safetyguardmain_actiontask
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.report_actiontask_document
+msgid "安全检查任务报告"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__start_time
+msgid "开始时间"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_form
+msgid "手工运行"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__line_ids
+msgid "明细"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontaskline__actiontype__3
+msgid "机"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__name
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__name
+msgid "标题"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__task_id
+msgid "检查任务"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model,name:safetyguardmain.model_safetyguardmain_actiontaskline
+msgid "检查任务明细"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__actiontype
+msgid "检查方式"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__date_assign
+msgid "检查时间"
+msgstr ""
+
+#. module: safetyguardmain
+#: model_terms:ir.ui.view,arch_db:safetyguardmain.view_safetyguardmain_form
+msgid "检查明细"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontaskline__state__normal
+msgid "正常"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__state
+msgid "状态"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__actiontype
+msgid "类型"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontask__code
+msgid "编码"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontask__actiontype__auto
+msgid "自动"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__equipment_id
+#: model:ir.model.fields,field_description:safetyguardmain.field_safetyguardmain_actiontaskline__maintenceudfcatform_id
+msgid "设备名"
+msgstr ""
+
+#. module: safetyguardmain
+#: model:ir.model.fields.selection,name:safetyguardmain.selection__safetyguardmain_actiontaskline__state__overdate
+msgid "过期"
+msgstr ""

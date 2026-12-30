@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+ <record id="hr_employee_public_view_form_inherit" model="ir.ui.view">
+        <field name="name">udfcateform</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+           
+            <page name="work_information" position="after">
+                <page name="train_lineids" string="培训考核明细页" >
+                    <field name="train_lineids" mode="list" widget="one2many" nolabel="1" >
+                        <form create="0" edit="0" duplicate="0" delete="0">
+                            <group>
+                                <field name="employee_id" readonly="True"/>
+                                <field name="cate_id" readonly="True"/>
+
+                                <field name="score" readonly="True"/>
+
+                                <field name="date_start" readonly="True" />
+                                <field name="certificate_file" widget="binary" readonly="True" />
+                            </group>   
+
+
+                        </form>
+
+                        <list  delete="0" create="0" edit="0">
+                                <field name="employee_id"/>
+                                <field name="cate_id"/>
+                                <field name="name"  optional="hide"/>
+
+                                <field name="score" />
+
+                                <field name="date_start" />
+                                <field name="course_type" string="Type" column_invisible="1"/>
+                                <field name="line_type_id" string="培训识别类型" optional="hide"  domain="[('is_course', '=', True)]"/>
+                                <field name="certificate_file" widget="binary"/>
+                                <field name="duration" string="Number of Hours" optional="hide"/>
+                                <field name="external_url" optional="hide" column_invisible="1"/>
+                                <field name="description" optional="hide"/>
+                                <field name="resume_line_properties" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        
+        </field>
+    </record>
+
+
+    <record id="hr_employee_view_dudfm" model="ir.ui.view">
+        <field name="name">udfcateform</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+         
+            <page name="work_information" position="after">
+                <page name="train_lineids" string="培训考核明细页" >
+                    <field name="train_lineids" mode="list" widget="one2many" nolabel="1" >
+                        <form create="0" edit="0" duplicate="0" delete="0">
+                            <group>
+                                <field name="employee_id" readonly="True"/>
+                                <field name="cate_id" readonly="True"/>
+
+                                <field name="score" readonly="True"/>
+
+                                <field name="date_start" readonly="True" />
+                                <field name="certificate_file" widget="binary" readonly="True" />
+                            </group>
+                               
+
+
+                        </form>
+                        <list  delete="0" create="0" edit="0">
+                                <field name="employee_id"/>
+                                <field name="cate_id"/>
+                                <field name="name"  optional="hide"/>
+
+                                <field name="score" />
+
+                                <field name="date_start" />
+                                <field name="course_type" string="Type" column_invisible="1"/>
+                                <field name="line_type_id" string="培训识别类型" optional="hide"  domain="[('is_course', '=', True)]"/>
+                                <field name="certificate_file" widget="binary"/>
+                                <field name="duration" string="Number of Hours" optional="hide"/>
+                                <field name="external_url" optional="hide" column_invisible="1"/>
+                                <field name="description" optional="hide"/>
+                                <field name="resume_line_properties" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        
+        </field>
+    </record>
+
+
+
+
+
+    <record id="hr_resume_line_calendar_view" model="ir.ui.view">
+        <field name="name">calendar.view</field>
+        <field name="model">hr.resume.lineext</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_start" mode="year" color="color">
+                <field name="course_type" filters="1"/>
+                 <field name="cate_id" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+
+
+    <record id="hr_resume_line_kanban_view" model="ir.ui.view">
+        <field name="name">kanban.view</field>
+        <field name="model">hr.resume.lineext</field>
+        <field name="arch" type="xml">
+            <kanban class="o_hr_employee_kanban">
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <main class="ms-2">
+                            <div class="d-flex mb-2">
+                                <field name="name" class="fw-bolder fs-5 w-100"/>
+                                <div class="flex-shrink-1 text-end align-self-baseline" style="min-width: fit-content;">
+                                    <field name="company_id" widget="badge"/>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <div class="d-flex w-100">
+                                    <field name="employee_id" widget="many2one_avatar_employee"/>
+                                    <field name="employee_id" class="ms-1"/>
+                                </div>
+                                <field name="date_start" class="flex-shrink-1 text-end" style="min-width: fit-content;"/>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    
+    <record id="hr_resume_line_list_view" model="ir.ui.view">
+        <field name="name">hr.resume.lineext.list.view</field>
+        <field name="model">hr.resume.lineext</field>
+        <field name="arch" type="xml">
+            <list name="培训考核明细" editable="bottom" multi_edit="1">
+                <field name="employee_id"/>
+                <field name="cate_id"/>
+                <field name="name"  optional="hide"/>
+               
+                <field name="score" />
+
+                <field name="date_start" />
+                <field name="course_type" string="Type" column_invisible="1"/>
+                <field name="line_type_id" string="培训识别类型" optional="hide"  domain="[('is_course', '=', True)]"/>
+                <field name="certificate_file" widget="binary"/>
+                <field name="duration" string="Number of Hours" optional="hide"/>
+                <field name="external_url" optional="hide" column_invisible="1"/>
+                <field name="description" optional="hide"/>
+                <field name="resume_line_properties" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_resume_lines_filter" model="ir.ui.view">
+        <field name="name">search</field>
+        <field name="model">hr.resume.lineext</field>
+        <field name="arch" type="xml">
+            <search string="search">
+                    <filter string="开始时间" name="line_date_start" date="date_start"/>
+                    <filter string="结束时间" name="line_date_end" date="date_end"/>
+                    <separator />
+                    <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_cate_id" string="考培科目" domain="[]" context="{'group_by': 'cate_id'}"/>
+                </group>
+                <searchpanel view_types="list,kanban">
+                    <field name="company_id" groups="base.group_multi_company" icon="business" icon_class="oi-filled" enable_counters="1"/>
+                    <field name="department_id" icon="group" icon_class="oi-filled" enable_counters="1"/>
+                    <field name="cate_id" icon="group" icon_class="oi-filled" enable_counters="1"/>
+
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_training_action" model="ir.actions.act_window">
+        <field name="name">培训考核明细</field>
+        <field name="res_model">hr.resume.lineext</field>
+        <field name="view_mode">list,kanban,form,calendar</field>
+                <field name="search_view_id" ref="view_resume_lines_filter"/>
+
+        <field name="domain">[('line_type_id.is_course', '=', True), ('company_id', 'in', allowed_company_ids)]</field>
+           <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('emp_skillext.hr_resume_line_list_view')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('emp_skillext.hr_resume_line_kanban_view')}),
+            (0, 0, {'view_mode': 'calendar', 'view_id': ref('emp_skillext.hr_resume_line_calendar_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr_skills.resume_line_view_form_inherit')})]"/>
+    </record>
+
+  
+</odoo>

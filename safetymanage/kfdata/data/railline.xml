@@ -1,0 +1,26 @@
+<odoo>
+    <data noupdate="1">
+        <!-- 通道门 -->
+        <record id="railline_0" model="safetyguardmain.railline">
+                <field name="name">沪宁城际</field>
+                <field name="start_chainage"></field>
+                <field name="end_chainage"></field>
+           
+        </record>
+        
+        <record id="railline_1" model="safetyguardmain.railline">
+                <field name="name">徐兰高速</field>
+                <field name="start_chainage"></field>
+                <field name="end_chainage"></field>
+           
+        </record>
+
+
+
+
+
+    </data>
+</odoo>
+
+
+

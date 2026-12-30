@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+access_1,safetyguardmain.task,safetyguardmain.task,base.group_user,crud,
+access_2,safetyguardmain.actiontask,safetyguardmain.actiontask,base.group_user,crud,
+access_3,safetyguardmain.actiontaskline,safetyguardmain.actiontaskline,base.group_user,crud,
+access_4,safetyguardmain.operationlocation,safetyguardmain.operationlocation,base.group_user,crud,
+access_5,safetyguardmain.accessdoor,safetyguardmain.accessdoor,base.group_user,crud,
+access_6,safetyguardmain.railline,safetyguardmain.railline,base.group_user,crud,
+
+access_30,safetyguardmain.constructionplan,safetyguardmain.constructionplan,base.group_user,crud,
+access_31,safetyguardmain.constructionplan.equipmentline,safetyguardmain.constructionplan.equipmentline,base.group_user,crud,
+access_32,safetyguardmain.constructionplan.hrline,safetyguardmain.constructionplan.hrline,base.group_user,crud,
+access_33,safetyguardmain.constructionplan.proline,safetyguardmain.constructionplan.proline,base.group_user,crud,
+access_40,safetyguardmain.plantp,safetyguardmain.plantp,base.group_user,crud,
+access_42,safetyguardmain.plantpauditline,safetyguardmain.plantpauditline,base.group_user,crud,
+
+access_50,safetyguardmain.importplan,safetyguardmain.importplan,base.group_user,crud,
+access_51,safetyguardmain.importplan.items,safetyguardmain.importplan.items,base.group_user,crud,

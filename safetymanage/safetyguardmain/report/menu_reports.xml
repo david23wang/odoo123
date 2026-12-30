@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+   <record id="action_report_safetyguardmain_actiontask" model="ir.actions.report">
+        <field name="name">安全检查任务报告</field>
+        <field name="model">safetyguardmain.actiontask</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">safetyguardmain.report_actiontask_document</field>
+
+        <field name="print_report_name">'安全检查任务-%s' % (object.code or object.name)</field>
+        
+        <field name="binding_model_id" ref="model_safetyguardmain_actiontask"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+
+
+
+     <record id="paperformat_constructionplan" model="report.paperformat">
+         <field name="name">施工计划 A4</field>
+         <field name="format">A4</field>
+         <field name="margin_top">5</field>
+         <field name="margin_bottom">15</field>
+         <field name="margin_left">15</field>
+         <field name="margin_right">15</field>
+         <field name="header_spacing">0</field>
+     </record>
+
+   <record id="action_report_constructionplan" model="ir.actions.report">
+        <field name="name">打印施工计划报告</field>
+        <field name="model">safetyguardmain.constructionplan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="paperformat_id" ref="paperformat_constructionplan"/>
+
+        <field name="report_name">safetyguardmain.report_constructionplan_document</field>
+
+        <field name="print_report_name">'施工计划--%s' % (object.constructionplanno or object.name)</field>
+        
+        <field name="binding_model_id" ref="model_safetyguardmain_constructionplan"/>
+        <field name="binding_type">report</field>
+    </record>
+
+  
+   <record id="action_report_plantp" model="ir.actions.report">
+        <field name="name">打印施工计划集</field>
+        <field name="model">safetyguardmain.plantp</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="paperformat_id" ref="paperformat_constructionplan"/>
+
+        <field name="report_name">safetyguardmain.report_plantp_document</field>
+
+        <field name="print_report_name">'施工计划集--%s' % (object.planno or object.name)</field>
+        
+        <field name="binding_model_id" ref="model_safetyguardmain_plantp"/>
+        <field name="binding_type">report</field>
+    </record>
+
+      
+    </data>
+</odoo>

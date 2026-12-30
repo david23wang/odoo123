@@ -1,0 +1,32 @@
+<odoo>
+    <data noupdate="1">
+        <!-- 通道门 -->
+        <record id="accessdoor_0" model="safetyguardmain.accessdoor">
+                <field name="name">K243+477</field>
+                <field name="simplename">K477</field>
+                <field name="geo_latitude">1.0</field>
+                <field name="geo_longitude">2.0</field>
+                <field name="responsible_id" ref="kfdata.upstream_partner_1"/>
+                <field name="contact_id" ref="kfdata.upstream_partner_1_001"/>
+
+        </record>
+
+
+
+        <record id="accessdoor_1" model="safetyguardmain.accessdoor">
+            <field name="name">K244+478</field>
+            <field name="simplename">K478</field>
+            <field name="geo_latitude">1.0</field>
+            <field name="geo_longitude">2.0</field>
+
+            <field name="responsible_id" ref="kfdata.upstream_partner_2"/>
+            <field name="contact_id" ref="kfdata.upstream_partner_2_001"/>
+        </record>
+
+
+
+    </data>
+</odoo>
+
+
+

@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_constructionplan_document">
+        <t t-call="web.html_container">                
+
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page"  style="padding-top: 0; margin-top: 0;">
+                            <!-- 水印 -->
+                            <div style="position: fixed; top: 70%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); opacity: 0.15; font-size: 60px; color: #999; z-index: -1; pointer-events: none;">
+                                内部专用
+                            </div>
+
+
+                        <h3 class="text-center">施工计划</h3>
+
+                        <!-- 编码 + 条码 + 公司 -->
+                        <div class="row mt-0">
+                            <div class="col-2 text-center" >
+                                
+                                <div>
+                                    <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=300&amp;height=70' % (o.constructionplanno or '')"
+                                         style="width:150px;height:35px;display:block;margin-left:auto;"/>
+                                </div>
+                                <div class="text-left" >计划编码：<span t-field="o.constructionplanno"/></div>
+                            </div>
+                            <div class="col-8"></div>
+             
+                            <div class="col-2 text-center" >
+                                
+                                <div>
+                                    <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=300&amp;height=70' % (o.plantpno or '')"
+                                         style="width:150px;height:35px;display:block;margin-left:auto;"/>
+                                </div>
+                                <div class="text-left" >计划集编码：<span t-field="o.plantpno"/></div>
+                            </div>
+
+                        </div>
+
+                        <!-- 基本信息 -->
+                        <table class="table table-sm table-bordered mt-4">
+                            <tbody>
+                                <tr>
+                                    <th>作业时间</th>
+                                    <td><span t-field="o.construction_date" t-options='{"widget": "datetime"}'/></td>
+                                    <th>星期</th>
+                                    <td><span t-field="o.construction_date_week"/><span t-field="o.pdf_parameter"/></td>
+                                </tr>
+                                <tr>
+                                    <th>线路名</th>
+                                    <td><span t-field="o.line_name"/></td>
+                                     <th>主体单位</th>
+                                    <td><span t-field="o.Responsible_id"/></td>
+                                </tr>
+                                <tr>
+                                    <th>区域项目部</th>
+                                    <td><span t-field="o.regional_project_office_id"/></td>
+                                    <th>带班人：</th>
+                                    <td>
+                                        <t t-foreach="o.project_shift_leader_ids" t-as="emp">
+                                            <span t-field="emp.name"/><t t-if="not emp_last">、</t>
+                                        </t>
+
+                                    </td>
+                                </tr>
+
+                                <tr>
+
+                                    <th>包保（把关）人员</th>
+                                    <td>
+                                    <t t-foreach="o.project_gatekeeping_ids" t-as="emp">
+                                        <span t-field="emp.name"/><t t-if="not emp_last">、</t>
+                                    </t>
+                                    </td>
+                                    <th>基础类型</th>
+                                    <td><span t-field="o.construction_basic_type"/></td>
+                                </tr>
+
+
+                                                      
+                                <tr>
+                                    <th>作业地点</th>
+                                    <td >
+                                        <t t-foreach="o.location_ids" t-as="loc">
+                                            <span t-field="loc.name"/><t t-if="not loc_last">、</t>
+                                        </t>
+                                    </td>
+                                    <th>线路类型</th>
+                                    <td><span t-field="o.line_type"/></td>
+                                </tr>
+
+                                <tr>
+                                    <th>起点里程</th>
+                                    <td><span t-field="o.start_chainage"/></td>
+                                    <th>终点里程</th>
+                                    <td><span t-field="o.end_chainage"/></td>
+                                </tr>
+                                                   
+
+                                <tr>
+                                    <th>进通道门</th>
+                                    <td><span t-field="o.accessdoor_in_id"/></td>
+                                    <th>出通道门</th>
+                                    <td><span t-field="o.accessdoor_out_id"/></td>
+                                </tr>
+                                
+                                <tr>
+                                    <th>作业队班组长</th>
+                                    <td>
+                                    <t t-foreach="o.workteamleader_ids" t-as="loc">
+                                            <span t-field="loc.name"/><t t-if="not loc_last">、</t>
+                                        </t>
+
+
+                                    </td>
+                                    <th>巡检仪编号</th>
+                                    <td>
+
+                                    <t t-foreach="o.equipment_ids" t-as="loc">
+                                            <span t-field="loc.name"/><t t-if="not loc_last">、</t>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </tbody>
+                      </table>
+                        <t t-set="printopts" t-value="o.get_print_pdf_options()"/>
+                        <t t-set="int_control_number" t-value="0"/>
+                        <t t-set="int_first_page" t-value="10"/>
+                        <t t-set="int_pagesize" t-value="30"/>
+
+                        <!-- 作业内容 -->
+
+                        <h5 class="mt-3">作业内容</h5>
+                        <div class="border p-2">
+
+                            <t t-foreach="printopts['textdata']" t-as="page_lines">
+
+                                 <t t-foreach="page_lines" t-as="line">
+                                       <div t-out="line"/> 
+                                           <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                                           <t t-if="int_control_number &gt; int_first_page">
+                                                <div >
+                                                        <p style="page-break-before:always;"/>
+                                                </div>
+                                                <t t-set="int_control_number" t-value="0"/>
+                                                <t t-set="int_first_page" t-value="int_pagesize"/>
+
+                                            </t>
+                        
+                                 </t>
+                            </t>
+                        </div>
+                        <!--  -->
+                        <t t-set="int_first_page" t-value="int_pageszie"/>
+
+                     
+
+
+                        <!-- 作业人员明细 -->
+                        <h5 class="mt-3">作业人员明细</h5>
+                        <table class="table table-sm table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>劳务公司</th>
+                                    <th>作业队班组长</th>
+                                    <th>手机</th>
+
+                                    <th>劳务类型</th>
+                                    <th>数量</th>
+                                    <th>单位</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.hrline_ids" t-as="line">
+
+                                     <t t-set="int_control_number" t-value="int_control_number + 1"/>
+
+                              
+
+
+                                    <tr>
+                                        <td><span t-out="line_index + 1"/></td>
+                                        <td><span t-field="line.partner_id"/></td>
+                                        <td><span t-field="line.contact_id"/></td>
+                                        <td><span t-field="line.contact_id.phone"/></td>
+
+                                        <td><span t-field="line.product_id"/></td>
+                                        <td><span t-field="line.product_qty"/></td>
+                                        <td><span t-field="line.uom_id"/></td>
+
+                                    </tr>
+                                </t>
+                                <tr t-if="not o.hrline_ids">
+                                    <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                                    <td colspan="7" class="text-center">暂无明细</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- 作业设备明细 -->
+                        <h5 class="mt-4">作业设备明细</h5>
+                        <table class="table table-sm table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>设备</th>
+                                    <th>编号</th>
+
+                                    <th>数量</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.equipmentline_ids" t-as="line">
+
+                                      <t t-set="int_control_number" t-value="int_control_number + 1"/>
+
+
+
+                                    <tr>
+                                        <td><span t-out="line_index + 1"/></td>
+                                        <td><span t-field="line.equipment_id"/></td>
+                                        <td><span t-field="line.equipment_id.serial_no"/></td>
+                                        <td><span t-field="line.equipment_qty"/></td>
+
+                                    </tr>
+                                </t>
+                                <tr t-if="not o.equipmentline_ids">
+                                    <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                                    <td colspan="4" class="text-center">暂无明细</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- 作业料明细 -->
+                        <h5 class="mt-4">作业料明细</h5>
+                        <table class="table table-sm table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>物料</th>
+                                    <th>数量</th>
+                                    <th>单位</th>
+                                    <th>编码</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.proline_ids" t-as="line">
+                                <t t-set="int_control_number" t-value="int_control_number + 1"/>
+
+                             
+
+                                    <tr>
+                                        <td><span t-out="line_index + 1"/></td>
+                                        <td><span t-field="line.product_id"/></td>
+                                        <td><span t-field="line.product_qty"/></td>
+                                        <td><span t-field="line.uom_id"/></td>
+                                        <td><span t-field="line.default_code"/></td>
+
+                                    </tr>
+                                </t>
+                                <tr t-if="not o.proline_ids">
+                                    <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                                    <td colspan="5" class="text-center">暂无明细</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    
+                        <t t-set="last_page_status" t-value="int_control_number % int_pagesize"/>
+                        <span t-out="last_page_status"/>
+
+                        <t t-if="last_page_status &gt; int_pagesize-5">
+                             <p style="page-break-before:always;"/>
+                        </t>
+
+
+                        <!-- 签名 -->
+                        <div class="row mt-0">
+                            
+                            <div class="col-4">
+                                <strong>计划状态：</strong>
+                                <span t-field="o.state"/>
+                            </div>
+
+                        
+                            <div class="col-4">
+                                <strong>签发时间：</strong>
+                                <span t-field="o.signdatetime"/>
+                            </div>   
+                             <div class="col-4">
+                               <img t-if="o.signature" t-att-src="image_data_uri(o.signature)"
+                                     style="width:200px;height:80px;"/>
+                       
+                            </div>
+
+                        </div>
+                
+                          <div class="footer">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span t-field="o.company_id.name"/>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        第 <span class="page"/> 页 / 共 <span class="topage"/> 页
+                                    </div>
+                                </div>
+                            </div>
+                      
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <!-- QWeb 模板 -->
+
+    <template id="child_plan_template">
+                   
+
+        <h3 class="text-center">施工计划</h3>
+         <div class="row mt-0">
+            <div class="col-2 text-center" >
+                
+                <div>
+                    <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=300&amp;height=70' % (childdoc.constructionplanno or '')"
+                         style="width:150px;height:35px;display:block;margin-left:auto;"/>
+                </div>
+                <div class="text-left" >计划编码：<span t-field="childdoc.constructionplanno"/></div>
+            </div>
+            <div class="col-8"></div>
+
+            <div class="col-2 text-center" >
+                
+                <div>
+                    <img t-att-src="'/report/barcode/?barcode_type=Code128&amp;value=%s&amp;width=300&amp;height=70' % (childdoc.plantpno or '')"
+                         style="width:150px;height:35px;display:block;margin-left:auto;"/>
+                </div>
+                <div class="text-left" >计划集编码：<span t-field="childdoc.plantpno"/></div>
+            </div>
+
+        </div>
+        <!-- 计划主体 -->
+        <table class="table table-sm table-bordered mt-4">
+                        <tbody>
+                            <tr>
+                                <th>作业时间</th>
+                                <td><span t-field="childdoc.construction_date" t-options='{"widget": "datetime"}'/></td>
+                                <th>星期</th>
+                                <td><span t-field="childdoc.construction_date_week"/><span t-field="childdoc.pdf_parameter"/></td>
+                            </tr>
+                            <tr>
+                                <th>线路名</th>
+                                <td><span t-field="childdoc.line_name"/></td>
+                                 <th>主体单位</th>
+                                <td><span t-field="childdoc.Responsible_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>区域项目部</th>
+                                <td><span t-field="childdoc.regional_project_office_id"/></td>
+                                <th>带班人：</th>
+                                <td>
+                                    <t t-foreach="childdoc.project_shift_leader_ids" t-as="emp">
+                                        <span t-field="emp.name"/><t t-if="not emp_last">、</t>
+                                    </t>
+
+                                </td>
+                            </tr>
+
+                            <tr>
+
+                                <th>包保（把关）人员</th>
+                                <td>
+                                <t t-foreach="childdoc.project_gatekeeping_ids" t-as="emp">
+                                    <span t-field="emp.name"/><t t-if="not emp_last">、</t>
+                                </t>
+                                </td>
+                                <th>基础类型</th>
+                                <td><span t-field="childdoc.construction_basic_type"/></td>
+                            </tr>
+
+
+                                                  
+                            <tr>
+                                <th>作业地点</th>
+                                <td >
+                                    <t t-foreach="childdoc.location_ids" t-as="loc">
+                                        <span t-field="loc.name"/><t t-if="not loc_last">、</t>
+                                    </t>
+                                </td>
+                                <th>线路类型</th>
+                                <td><span t-field="childdoc.line_type"/></td>
+                            </tr>
+
+                            <tr>
+                                <th>起点里程</th>
+                                <td><span t-field="childdoc.start_chainage"/></td>
+                                <th>终点里程</th>
+                                <td><span t-field="childdoc.end_chainage"/></td>
+                            </tr>
+                                               
+
+                            <tr>
+                                <th>进通道门</th>
+                                <td><span t-field="childdoc.accessdoor_in_id"/></td>
+                                <th>出通道门</th>
+                                <td><span t-field="childdoc.accessdoor_out_id"/></td>
+                            </tr>
+                            
+                            <tr>
+                                <th>作业队班组长</th>
+                                <td>
+                                <t t-foreach="childdoc.workteamleader_ids" t-as="loc">
+                                        <span t-field="loc.name"/><t t-if="not loc_last">、</t>
+                                    </t>
+
+
+                                </td>
+                                <th>巡检仪编号</th>
+                                <td>
+
+                                <t t-foreach="childdoc.equipment_ids" t-as="loc">
+                                        <span t-field="loc.name"/><t t-if="not loc_last">、</t>
+                                    </t>
+                                </td>
+                            </tr>
+                        </tbody>
+                  </table>
+
+        <t t-set="printopts" t-value="childdoc.get_print_pdf_options()"/>
+        <t t-set="int_control_number" t-value="0"/>
+        <t t-set="int_first_page" t-value="10"/>
+        <t t-set="int_pagesize" t-value="30"/>         
+
+
+
+
+       <h5 class="mt-3">作业内容</h5>
+        <div class="border p-2">
+
+            <t t-foreach="printopts['textdata']" t-as="page_lines">
+
+                 <t t-foreach="page_lines" t-as="line">
+                       <div t-out="line"/> 
+                           <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                           <t t-if="int_control_number &gt; int_first_page">
+                                <div >
+                                        <p style="page-break-before:always;"/>
+                                </div>
+                                <t t-set="int_control_number" t-value="0"/>
+                                <t t-set="int_first_page" t-value="int_pagesize"/>
+
+                            </t>
+        
+                 </t>
+            </t>
+        </div>
+        <!--  -->
+        <t t-set="int_first_page" t-value="int_pageszie"/>
+
+                        <!-- 作业人员明细 -->
+        <h5 class="mt-3">作业人员明细</h5>
+        <table class="table table-sm table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>#</th>
+                    <th>劳务公司</th>
+                    <th>作业队班组长</th>
+                    <th>手机</th>
+
+                    <th>劳务类型</th>
+                    <th>数量</th>
+                    <th>单位</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="childdoc.hrline_ids" t-as="line">
+
+                     <t t-set="int_control_number" t-value="int_control_number + 1"/>
+
+              
+
+
+                    <tr>
+                        <td><span t-out="line_index + 1"/></td>
+                        <td><span t-field="line.partner_id"/></td>
+                        <td><span t-field="line.contact_id"/></td>
+                        <td><span t-field="line.contact_id.phone"/></td>
+
+                        <td><span t-field="line.product_id"/></td>
+                        <td><span t-field="line.product_qty"/></td>
+                        <td><span t-field="line.uom_id"/></td>
+
+                    </tr>
+                </t>
+                <tr t-if="not childdoc.hrline_ids">
+                    <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                    <td colspan="7" class="text-center">暂无明细</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 作业设备明细 -->
+        <h5 class="mt-4">作业设备明细</h5>
+        <table class="table table-sm table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>#</th>
+                    <th>设备</th>
+                    <th>编号</th>
+
+                    <th>数量</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="childdoc.equipmentline_ids" t-as="line">
+
+                      <t t-set="int_control_number" t-value="int_control_number + 1"/>
+
+
+
+                    <tr>
+                        <td><span t-out="line_index + 1"/></td>
+                        <td><span t-field="line.equipment_id"/></td>
+                        <td><span t-field="line.equipment_id.serial_no"/></td>
+                        <td><span t-field="line.equipment_qty"/></td>
+
+                    </tr>
+                </t>
+                <tr t-if="not childdoc.equipmentline_ids">
+                    <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                    <td colspan="4" class="text-center">暂无明细</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 作业料明细 -->
+        <h5 class="mt-4">作业料明细</h5>
+        <table class="table table-sm table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>#</th>
+                    <th>物料</th>
+                    <th>数量</th>
+                    <th>单位</th>
+                    <th>编码</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="childdoc.proline_ids" t-as="line">
+                <t t-set="int_control_number" t-value="int_control_number + 1"/>
+
+             
+
+                    <tr>
+                        <td><span t-out="line_index + 1"/></td>
+                        <td><span t-field="line.product_id"/></td>
+                        <td><span t-field="line.product_qty"/></td>
+                        <td><span t-field="line.uom_id"/></td>
+                        <td><span t-field="line.default_code"/></td>
+
+                    </tr>
+                </t>
+                <tr t-if="not childdoc.proline_ids">
+                    <t t-set="int_control_number" t-value="int_control_number + 1"/>
+                    <td colspan="5" class="text-center">暂无明细</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+        <t t-set="last_page_status" t-value="int_control_number % int_pagesize"/>
+        <span t-out="last_page_status"/>
+
+        <t t-if="last_page_status &gt; int_pagesize-5">
+             <p style="page-break-before:always;"/>
+        </t>
+          <div class="row mt-0">
+                    
+                    <div class="col-4">
+                        <strong>计划状态：</strong>
+                        <span t-field="childdoc.state"/>
+                    </div>
+
+                
+                    <div class="col-4">
+                        <strong>签发时间：</strong>
+                        <span t-field="childdoc.signdatetime"/>
+                    </div>   
+                     <div class="col-4">
+                       <img t-if="childdoc.signature" t-att-src="image_data_uri(childdoc.signature)"
+                             style="width:200px;height:80px;"/>
+               
+                    </div>
+
+            </div>
+            <p style="page-break-before:always;"/>
+
+
+    </template>
+
+
+
+
+</odoo>

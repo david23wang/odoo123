@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+			<record id="operationlocation_demo_1" model="safetyguardmain.operationlocation">
+			    <field name="name">萧县北</field>
+			    <field name="city_ids" eval="[Command.set([ref('l10n_cn.china_city_235200')])]"/>
+			</record>
+			<record id="operationlocation_demo_2" model="safetyguardmain.operationlocation">
+			    <field name="name">镇江</field>
+			    <field name="city_ids" eval="[Command.set([ref('l10n_cn.china_city_212000')])]"/>
+			</record>
+
+
+    </data>
+</odoo>

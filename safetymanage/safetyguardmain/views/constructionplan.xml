@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_safetyguardmain_plan_form" model="ir.ui.view">
+            <field name="name">form</field>
+            <field name="model">safetyguardmain.constructionplan</field>
+            <field name="arch" type="xml">
+                <form string="施工计划">
+                    <field name="company_id" invisible="1"/>
+                    <header groups="base.group_user">
+
+                        <button string="提交" name="button_submit" type="object"
+                            class="btn btn-primary" invisible="state != 'draft'"  groups="base.group_user"/>
+
+
+                        <button string="撤回" name="button_draft" type="object"
+                             invisible="state != 'sent'" groups="base.group_user"/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,sent,unlink,linked,approved" readonly="1"/>
+
+                    </header>
+                    <field name="active" invisible="1"/>
+                    <field name="pstate" invisible="1"/>
+
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+
+                        </div>
+                        <widget name="web_ribbon" title="归档" bg_color="text-bg-danger" invisible="active"/>
+ 
+                          <group >
+                                <group string="基本信息">  
+
+                                  <field name="plantp_id" readonly="state!='draft'" invisible="state != 'linked'"/>                                   
+                                  <field name="pstate"  readonly="state!='draft'"  invisible="state != 'linked'"/>                                   
+
+                                  <field name="constructionplanno"   readonly="state!='draft'"  />                                   
+                                    <field name="cate_id"  readonly="state!='draft'" />
+                                    <field name="Responsible_id" options="{'no_create': True}"  readonly="state!='draft'"  />
+                                    <field name="regional_project_office_id" options="{'no_create': True}"  readonly="state!='draft'" />
+
+                                    <field name="project_shift_leader_ids"  widget="many2many_tags" placeholder="选择带班人" options="{'no_create': True}"  readonly="state!='draft'" />
+                                    <field name="project_gatekeeping_ids"  widget="many2many_tags" placeholder='选择包保（把关）人员'  options="{'no_create': True}"  readonly="state!='draft'" />                  
+                                    <field name="workteamleader_ids" widget="many2many_tags" placeholder='选择作业队班组长'  options="{'no_create': True}"  readonly="True" create="False" edit="False" delete="False"/>
+                                 
+
+                                </group>
+                                <group string="作业内容">                                  
+                                  <field name="construction_basic_type"  readonly="state!='draft'" />
+
+                                    <field name="construction_date"  readonly="state!='draft'" />
+                                    <field name="accessdoor_same_flag"  readonly="state!='draft'" />
+                                    <field name="accessdoor_in_id"  readonly="state!='draft'" />
+                                    <field name="accessdoor_out_id" invisible="accessdoor_same_flag"  readonly="state!='draft'"   />
+                                    <field name="construction_location_type"  readonly="state!='draft'" />
+
+                                    <field name="location_ids"   widget="many2many_tags" placeholder="选择作业地点" options="{'no_create': True}"  readonly="state!='draft'" />
+                                    <field name="line_name"  options="{'no_create': True}"  readonly="state!='draft'" />
+
+                                    <field name="line_type"  readonly="state!='draft'" />
+
+                                    <field name="start_chainage"  readonly="state!='draft'" />
+
+                                    <field name="end_chainage"  readonly="state!='draft'" />
+                                    <field name="equipment_ids"  widget="many2many_tags" placeholder="巡检仪编号" options="{'no_create': True}" readonly="True" create="False" edit="False" delete="False"/>
+                                </group>
+
+                            </group>
+
+
+                            <group >
+                                
+                                   <field name="constructionplan_note" widget="text"  readonly="state!='draft'" />
+
+
+
+                            </group>
+                            <notebook>
+                            <page string="人" name="hr_page"  groups="base.group_user">
+                              
+                                <group>
+                                    <field name="hrline_ids"  write="state=='draft'"  delete="state=='draft'" create="state=='draft'" nolabel="1" >
+                                        <form>
+                                            <group>
+                                                <field name="id" />
+                                                <field name="partner_id"/>                           
+                                                <field name="contact_id" options="{'no_create': True}" domain="[('parent_id', 'in', partner_id)]"/>  
+                                                <field name="product_id" options="{'no_create': True}"/>                                                                                                                                  
+                                                <field name="product_qty"/>                                                                                       
+                                                <field name="uom_id" options="{'no_create': True}"/>                                                                                           
+                                                <field name="company_id" invisible="True"/>
+                                             </group>
+                                        </form>
+                                        <list >
+                                            <field name="id" column_invisible="True"/>
+                                            <field name="partner_id"/>                           
+                                            <field name="contact_id" options="{'no_create': True}"/>               
+                                            <field name="product_id" options="{'no_create': True}"/>                                                                                                                                  
+                                            <field name="product_qty"/>                                                                                       
+                                            <field name="uom_id" options="{'no_create': True}" />                                                                       
+                                            <field name="company_id" column_invisible="True"/>
+
+                                        </list>
+                                    </field>
+                                </group>
+                               
+                            </page>
+                            <page string="机" name="device_page"  groups="base.group_user">
+                                <group>
+                                    <field name="equipmentline_ids"  write="state=='draft'"  delete="state=='draft'" create="state=='draft'"  nolabel="1" >
+                                        <form>
+                                            <group>
+                                                <field name="id" />
+                                                <field name="equipment_id" options="{'no_create': True}"/> 
+                                                <field name="category_id" options="{'no_create': True}"/> 
+
+                                                <field name="model"/> 
+                                                <field name="serial_no"/> 
+                                                <field name="equipment_qty"/> 
+
+
+                                                <field name="company_id" invisible="True"/>
+
+                                            </group>
+                                        </form>
+                                        <list >
+                                            <field name="id" column_invisible="True"/>
+                                            <field name="equipment_id" /> 
+                                            <field name="category_id"/> 
+
+                                            <field name="model"/> 
+                                            <field name="serial_no"/> 
+
+                                                <field name="equipment_qty"/> 
+
+                                            <field name="company_id" column_invisible="True"/>
+
+                                        </list>
+                                    </field>
+                                </group>
+                            </page>
+                          
+                            <page string="料" name="product_page"  groups="base.group_user">
+                              
+                             <group>
+                                    <field name="proline_ids"  write="state=='draft'"  delete="state=='draft'" create="state=='draft'"  nolabel="1" >
+                                        <form>
+                                            <group string="用料">
+                                                    <field name="id" />
+                                                    <field name="product_id" options="{'no_create': True}"/>                                                                                                                                  
+                                                    <field name="product_qty"/>                                                                                       
+                                                    <field name="uom_id" options="{'no_create': True}"/>                                                                                       
+                                                    <field name="default_code"/>
+                                                    <field name="barcode"/>
+
+                                             </group>
+                                        </form>
+                                        <list >
+                                            <field name="id" column_invisible="True"/>
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="product_id" options="{'no_create': True}"/>                                                                                                                                  
+                                            <field name="product_qty"/>                                                                                       
+                                            <field name="uom_id" options="{'no_create': True}"/>
+
+                                            <field name="default_code"/>
+                                            <field name="barcode"/>
+
+                                            <field name="company_id" column_invisible="True"/>
+
+                                        </list>
+                                    </field>
+                                </group>
+                               
+                            </page>
+                            <page string="备注" name="memo_page"  groups="base.group_user">
+                                <group>
+                                    <field name="signature" widget="signature"/>
+
+                                </group>
+
+
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+    
+        <record id="action_safetyguardmain_plan_tree" model="ir.ui.view">
+            <field name="name">list</field>
+            <field name="model">safetyguardmain.constructionplan</field>
+            <field name="arch" type="xml">
+                <list string="实施计划" >                    
+                    <field name="plantpno" />                    
+
+                    <field name="constructionplanno" />                    
+
+                    <field name="cate_id" />
+                    <field name="line_name" />
+                    <field name="Responsible_id" />
+                    <field name="regional_project_office_id" />
+
+                    <field name="project_shift_leader_ids"  widget="many2many_tags" />
+                    <field name="project_gatekeeping_ids"  widget="many2many_tags"  />                  
+
+
+
+
+                    <field name="accessdoor_in_id" />
+                    <field name="accessdoor_out_id" />
+                   <field name="state"/>
+
+                </list>
+            </field>
+        </record>
+
+        <record id="quick_create_pform" model="ir.ui.view">
+            <field name="name">quick_create</field>
+            <field name="model">safetyguardmain.constructionplan</field>
+            <field name="priority">1000</field>
+            <field name="arch" type="xml">
+                <form class="o_form_project_project">
+                    <group>
+                        <field name="name" string="Project Title" placeholder="e.g. Office Party"/>
+                          <field name="Responsible_id" />
+
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="open_create_action" model="ir.actions.act_window">
+            <field name="name">Create Project</field>
+            <field name="res_model">safetyguardmain.constructionplan</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="quick_create_pform"/>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+
+  <record model="ir.ui.view" id="view_constructionplan_card">
+                <field name="name">card</field>
+                <field name="model">safetyguardmain.constructionplan</field>
+                <field name="arch" type="xml">
+                <card>
+                    <field name="id"/>
+
+                    <templates>
+                        <t t-name="menu" groups="base.group_user">
+                            <div class="container">
+                                <div class="row">
+                                    <div name="card_menu_view" class="col-6">
+                                        <h5 role="menuitem" class="o_kanban_card_manage_title">
+                                            <span>View</span>
+                                        </h5>
+                                     
+                               
+                                    </div>
+                                    <div class="col-6 o_kanban_manage_reporting" >
+                                        <h5 role="menuitem" class="o_kanban_card_manage_title" >
+                                            <span>Reporting</span>
+                                        </h5>
+
+                                    </div>
+                                </div>
+                                <div class="o_kanban_card_manage_settings row">
+                                    <div role="menuitem" aria-haspopup="true" class="col-6">
+                                        <field name="color" widget="kanban_color_picker"/>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                                               
+
+
+                        <t t-name="card">
+                            <main class="o_project_kanban_main">
+                                <div class="d-flex gap-2 justify-content-between">
+                                    <div class="d-flex align-items-baseline gap-1 min-w-0 pe-4">
+                                       
+                                        <span class="text-truncate d-block fs-4 fw-bold" ><field name="name"/></span>
+                                    </div>
+                                </div>
+                                
+                            </main>
+                            <footer>
+                                <div class="d-flex align-items-center gap-1">
+                                   <field name="id"/>
+                                </div>
+                                <div class="d-flex ms-auto align-items-center gap-1">
+                                   <field name="color"/>
+                                </div>
+                            </footer>
+                        </t>
+                    </templates>
+                </card>
+            </field>
+        </record>
+
+
+
+        <record id="action_safetyguardmain_plan_kanban" model="ir.ui.view">
+            <field name="name">kanban</field>
+            <field name="model">safetyguardmain.constructionplan</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                 <kanban highlight_color="color"
+                        on_create="safetyguardmain.open_create_action"
+                    action="action_view_tasks" type="object"
+
+                                         default_order=" name, id"
+                    card_id="%(safetyguardmain.view_constructionplan_card)d"
+                    limit = "10"
+
+                    class="o_project_kanban">
+                    <progressbar field="construction_basic_type" colors='{"1": "success", "2": "warning", "3": "danger", "4": "info", "done": "5"}'/>
+                </kanban>
+            </field>
+        </record>
+
+
+
+        <record id="action_safetyguardmain_plan" model="ir.actions.act_window">
+            <field name="name">施工计划</field>
+            <field name="res_model">safetyguardmain.constructionplan</field>
+            <field name="view_mode">list,form,kanban</field>
+
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+     
+            </field>
+        </record>
+
+    </data>
+</odoo>

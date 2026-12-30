@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 基本信息 -->
+        <!-- 
+
+    private_partner_type_0= fields.Boolean(string="下家标志",default=False)
+    private_partner_type_1= fields.Boolean(string="员工标志",default=_default_flag,readonly=True)
+    private_partner_type_2= fields.Boolean(string="上家标志",default=False)
+    private_partner_first_contact= fields.Boolean(string="第一联络人",default=False)
+    private_partner_second_contact= fields.Boolean(string="第二联络人",default=False)
+         -->
+        <record id="base.main_company" model="res.company">
+            <field name="name">高铁运维本部</field>
+           
+        </record>
+        <record id="base.main_partner" model="res.partner">
+                <field name="name">高铁运维本部</field>
+                <field name="private_partner_type_2" eval="False"/>
+                <field name="private_partner_type_1" eval="True"/>
+                <field name="private_partner_type_0" eval="False"/>
+        </record>
+
+
+        <record id="res_partner_category_emp" model="res.partner.category">
+            <field name="name">员工</field>
+            <field name="color" eval="2"/>
+        </record> 
+
+
+
+
+  
+
+        <record id="dep_1" model="hr.department">
+            <field name="name">领导</field>
+            <field name="color" eval="1"/>
+        </record>
+        <record id="dep_2" model="hr.department">
+            <field name="name">综合管理部</field>
+            <field name="color" eval="2"/>
+        </record>
+        <record id="dep_3" model="hr.department">
+            <field name="name">财务部</field>
+            <field name="color" eval="3"/>
+        </record>
+        
+        <record id="dep_4" model="hr.department">
+            <field name="name">安全技术部</field>
+            <field name="color" eval="4"/>
+        </record>
+        <record id="dep_5" model="hr.department">
+            <field name="name">项目部</field>
+            <field name="color" eval="4"/>
+        </record>
+        
+        <record id="dep_6" model="hr.department">
+            <field name="name">项目综合部</field>
+            <field name="color" eval="4"/>
+        </record>
+        
+
+
+        <record id="res_partner_emp_0" model="res.partner">
+                <field name="name">泰安项目部</field>
+                <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+                <field name="street"></field>
+                <field name="city"></field>
+                <field name="state_id" ref="base.state_cn_SH"/>
+                <field name="country_id" ref="base.cn"/>
+
+
+
+                <field name="private_partner_type_2" eval="False"/>
+                <field name="private_partner_type_1" eval="True"/>
+                <field name="private_partner_type_0" eval="False"/>
+                <field name="is_company" eval="True"/>
+                <field name="vat">000000000000000000</field>
+        </record>
+        <record id="res_partner_company_0" model="res.company">
+            <field name="name">泰安项目部</field>
+            <field name="partner_id" ref="res_partner_emp_0"/>
+            <field name="currency_id" ref="base.CNY"/>
+        </record>
+
+
+
+        <!-- 合肥项目部 -->
+        <record id="res_partner_emp_1" model="res.partner">
+            <field name="name">合肥项目部</field>
+            <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+            <field name="street"></field>
+            <field name="city">合肥</field>
+            <field name="state_id" ref="base.state_cn_AH"/>
+            <field name="country_id" ref="base.cn"/>
+            <field name="private_partner_type_2" eval="False"/>
+            <field name="private_partner_type_1" eval="True"/>
+            <field name="private_partner_type_0" eval="False"/>
+            <field name="is_company" eval="True"/>
+            <field name="vat">000000000000000000</field>
+        </record>
+        <record id="res_partner_company_1" model="res.company">
+            <field name="name">合肥项目部</field>
+            <field name="partner_id" ref="res_partner_emp_1"/>
+            <field name="currency_id" ref="base.CNY"/>
+        </record>
+
+        <!-- 上海项目部 -->
+        <record id="res_partner_emp_2" model="res.partner">
+            <field name="name">上海项目部</field>
+            <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+            <field name="street"></field>
+            <field name="city">上海</field>
+            <field name="state_id" ref="base.state_cn_SH"/>
+            <field name="country_id" ref="base.cn"/>
+            <field name="private_partner_type_2" eval="False"/>
+            <field name="private_partner_type_1" eval="True"/>
+            <field name="private_partner_type_0" eval="False"/>
+            <field name="is_company" eval="True"/>
+            <field name="vat">000000000000000000</field>
+        </record>
+        <record id="res_partner_company_2" model="res.company">
+            <field name="name">上海项目部</field>
+            <field name="partner_id" ref="res_partner_emp_2"/>
+            <field name="currency_id" ref="base.CNY"/>
+        </record>
+
+        <!-- 金华项目部 -->
+        <record id="res_partner_emp_3" model="res.partner">
+            <field name="name">金华项目部</field>
+            <field name="category_id" eval="[Command.set([ref('res_partner_category_emp')])]"/>
+            <field name="street"></field>
+            <field name="city">金华</field>
+            <field name="state_id" ref="base.state_cn_ZJ"/>
+            <field name="country_id" ref="base.cn"/>
+            <field name="private_partner_type_2" eval="False"/>
+            <field name="private_partner_type_1" eval="True"/>
+            <field name="private_partner_type_0" eval="False"/>
+            <field name="is_company" eval="True"/>
+            <field name="vat">000000000000000000</field>
+        </record>
+        <record id="res_partner_company_3" model="res.company">
+            <field name="name">金华项目部</field>
+            <field name="partner_id" ref="res_partner_emp_3"/>
+            <field name="currency_id" ref="base.CNY"/>
+        </record>
+
+    </data>
+</odoo>

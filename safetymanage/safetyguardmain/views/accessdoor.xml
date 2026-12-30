@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <record id="view_accessdoor_form" model="ir.ui.view">
+    <field name="name">safetyguardmain.accessdoor.form</field>
+    <field name="model">safetyguardmain.accessdoor</field>
+    <field name="arch" type="xml">
+        <form string="进出通道门">
+            <header>
+                <field name="active" widget="boolean_toggle" invisible="1"/>
+            </header>
+            <sheet>
+                <div class="oe_title">
+                    <label for="name"/>
+                    <h1>
+                        <field name="name" placeholder="通道门名称"/>
+                    </h1>
+                </div>
+                <group>
+                    <group string="基本信息">
+                            <field name="simplename" />                    
+                            <field name="accessdoorno" />          
+                            <field name="company_id"   invisible="1"/>                    
+                        
+
+
+                            <field name="barcode" />          
+                            <field name="responsible_id" />          
+                            <field name="contact_id"  />          
+                            <field name="phone" />          
+                    </group>
+                    <group string="地理信息">
+                            <field name="geo_latitude"/>          
+                            <field name="geo_longitude" />                    
+                            <field name="geofence" widget="text" />
+                    </group>
+                    
+                </group>
+            </sheet>
+           
+        </form>
+    </field>
+</record>
+
+    <record id="view_accessdoor_kanban" model="ir.ui.view">
+        <field name="name">safetyguardmain.accessdoor.kanban</field>
+        <field name="model">safetyguardmain.accessdoor</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="responsible_id" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="simplename"/>
+                <field name="accessdoorno"/>
+                <field name="color"/>
+                <field name="responsible_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.color.raw_value ? 'oe_kanban_color_' + record.color.raw_value : ''}">
+                            <div class="o_kanban_record_title">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div>
+                                    <span class="text-muted">设备管理单位：</span>
+                                    <field name="responsible_id"/>
+                                </div>
+                                <div>
+                                    <span class="text-muted">联系人：</span>
+                                    <field name="contact_id"/>
+                                </div>
+                                <div>
+                                    <span class="text-muted">电话：</span>
+                                    <field name="phone"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    
+        <record id="action_accessdoor_tree" model="ir.ui.view">
+            <field name="name">list</field>
+            <field name="model">safetyguardmain.accessdoor</field>
+            <field name="arch" type="xml">
+                <list string="通道门" >
+                    <field name="id" optional="hide"/>                    
+
+                    <field name="name" />                       
+                    <field name="simplename" />                    
+                    <field name="accessdoorno" />          
+                    <field name="company_id"  optional="hide"/>                    
+                    <field name="geo_latitude" optional="hide"/>          
+                    <field name="geo_longitude" optional="hide"/>                    
+                    <field name="geofence" optional="hide"/>
+
+
+                    <field name="barcode" optional="hide" />          
+                    <field name="responsible_id" options="{'no_create': True,}" />          
+                    <field name="contact_id" options="{'no_create': True}" />          
+                    <field name="phone" />          
+             </list>
+            </field>
+        </record>
+
+
+
+
+        <record id="action_accessdoor" model="ir.actions.act_window">
+            <field name="name">通道门</field>
+            <field name="res_model">safetyguardmain.accessdoor</field>
+            <field name="view_mode">list,kanban,form</field>
+
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+     
+            </field>
+        </record>
+
+    </data>
+</odoo>

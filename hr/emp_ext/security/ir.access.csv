@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_uefcategory1,hr.udfcategory,hr.udfcategory,base.group_user,crud,
+access_hr_uefcategory2,hr.udfcateform,hr.udfcateform,base.group_user,crud,
+

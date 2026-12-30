@@ -1,0 +1,32 @@
+
+<odoo>
+    <data noupdate="1">
+        <!-- 服务产品 -->
+       <record id="service_product" model="product.product">
+            <field name="name">劳务人天</field>
+            <field name="list_price">0</field>
+            <field name="standard_price">0</field>
+            <field name="type">service</field>
+            <field name="categ_id" eval="ref('product.product_category_services', raise_if_not_found=False)"/>
+            <field name="uom_id" ref="uom.product_uom_day"/>
+
+        </record>
+
+
+
+        <record id="product_01" model="product.product">
+            <field name="name">沙子</field>
+            <field name="standard_price">55.0</field>
+            <field name="list_price">70.0</field>
+            <field name="type">consu</field>
+            <field name="weight">0.01</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="default_code">SAD_77</field>
+            <field name="description_sale">Comfortable yellow chair for daily work</field>
+        </record>
+
+    </data>
+</odoo>
+
+
+

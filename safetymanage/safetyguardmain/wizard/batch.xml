@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+
+    <record id="view_import_plan" model="ir.ui.view">
+        <field name="name">import</field>
+        <field name="model">safetyguardmain.importplan</field>
+        <field name="arch" type="xml">
+            <form string="明细"  >
+                <field name="plans" options="{'no_create': True}"/>
+                <footer>
+                    <button
+                        name="create_items"
+                        string="选择"
+                        type="object"
+                        class="oe_highlight"
+                    />
+                    
+                    <button string="取消" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+     <record id="view_import_plan2" model="ir.ui.view">
+        <field name="name">form2</field>
+        <field name="model">safetyguardmain.importplan</field>
+        <field name="arch" type="xml">
+            <form string="plans">
+                <field name="items">
+                    <list create="0" >
+                        <field options="{'no_create': True}" name="plan_id" readonly="1" />
+                    </list>
+                </field>
+                
+             <footer>
+                    <button name="select_plans"
+                            string="选择计划"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="取消"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_plan_batch_wizard" model="ir.actions.act_window">
+        <field name="name">选择计划</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">safetyguardmain.importplan</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'create': False}</field>
+
+        <field name="view_id" ref="view_import_plan" />
+        <field name="target">new</field>
+    </record>
+</odoo>

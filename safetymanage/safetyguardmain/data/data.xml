@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+       
+        <record id="demo_category_1" model="hr.udfcategory">
+            <field name="name">高铁精测网复测</field>
+            <field name="code">202600001</field>
+            <field name="tp">施工计划类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="True"/>
+        </record>
+
+   
+       
+        <record id="demo_category_2" model="hr.udfcategory">
+            <field name="name">高铁重点地段监测</field>
+            <field name="code">202600002</field>
+            <field name="tp">施工计划类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="False"/>
+        </record>
+
+
+   
+       
+        <record id="demo_category_3" model="hr.udfcategory">
+            <field name="name">涉铁监测项目</field>
+            <field name="code">202600003</field>
+            <field name="tp">施工计划类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="False"/>
+        </record>
+
+        <record id="demo_category_4" model="hr.udfcategory">
+            <field name="name">病害整治</field>
+            <field name="code">202600004</field>
+            <field name="tp">施工计划类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="False"/>
+        </record>
+
+
+        <record id="demo_plan_0" model="hr.udfcategory">
+            <field name="name">周计划</field>
+            <field name="code">202600001</field>
+            <field name="tp">计划类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="True"/>
+        </record>
+
+       <record id="demo_plan_1" model="hr.udfcategory">
+            <field name="name">临时计划</field>
+            <field name="code">202600002</field>
+            <field name="tp">计划类</field>
+            <field name="color">1</field>
+            <field name="sequence">11</field>
+            <field name="defaultflag" eval="False"/>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+       
+        <record id="demo_category_1" model="hr.udfcategory">
+            <field name="name">2026年网络安全协议</field>
+            <field name="code">20260101001</field>
+            <field name="tp">培训考核类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="True"/>
+        </record>
+
+        <record id="demo_category_2" model="hr.udfcategory">
+            <field name="name">2025年网络安全协议</field>
+            <field name="code">20260101002</field>
+            <field name="tp">培训考核类</field>
+            <field name="color">2</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="True"/>
+        </record>
+
+
+
+
+
+
+
+    </data>
+</odoo>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_plantpauditline_form" model="ir.ui.view">
+            <field name="name">form</field>
+            <field name="model">safetyguardmain.plantpauditline</field>
+            <field name="arch" type="xml">
+                <form string="审批管理" >
+                    <field name="company_id" invisible="1"/>
+                    <header>
+
+                            <field name="state" widget="statusbar" statusbar_visible="todo,finish" readonly="1"/>
+
+                    </header>
+            
+                    <sheet string="审批管理">
+
+
+
+
+                          <group>       
+                    
+                        <field name="auitstate"  widget="radio" options="{'horizontal': true}" />
+                       
+                        <field name="auittxt" widget="HTML" />
+                      
+                        <field name="signature" widget="signature"  />
+
+
+                        </group> 
+
+
+                    </sheet>
+                    <footer>
+                    <button string="保存" class="btn-secondary" special="save" />
+
+
+                    <button string="取消" class="btn-secondary" special="cancel" />
+                    </footer>
+          
+                </form>
+            </field>
+        </record>
+
+       
+
+
+        <record id="action_send_auditwin" model="ir.actions.act_window">
+            <field name="name">审批</field>
+            <field name="res_model">safetyguardmain.plantpauditline</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+
+            <field name="view_id" ref="action_plantpauditline_form" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+
+            </field>
+        </record>
+
+    <record id="action_qianfa_form" model="ir.ui.view">
+            <field name="name">form</field>
+            <field name="model">safetyguardmain.plantpauditline</field>
+            <field name="arch" type="xml">
+                <form string="审批管理" >
+                    <field name="company_id" invisible="1"/>
+                    <header>
+
+                            <field name="state" widget="statusbar" statusbar_visible="todo,finish" readonly="1"/>
+
+                    </header>
+            
+                    <sheet string="审批管理">
+
+
+
+
+                        <group>       
+                    
+                        <field name="auitstate"  widget="radio" options="{'horizontal': true}" />
+                       
+                        <field name="auittxt" widget="HTML" />
+                      
+                        <field name="signature" widget="signature"  />
+
+
+                        </group> 
+
+                    </sheet>
+                    <footer>
+
+                            <button name="action_qianfa"  class="btn-primary" type="object" string="签发"                   />
+
+                            <button string="取消" class="btn-secondary" special="cancel" />
+                    </footer>
+          
+                </form>
+            </field>
+        </record>
+
+        <record id="action_qianfa_win" model="ir.actions.act_window">
+            <field name="name">签发</field>
+            <field name="res_model">safetyguardmain.plantpauditline</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+
+            <field name="view_id" ref="action_qianfa_form" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+
+            </field>
+        </record>
+
+
+
+    </data>
+</odoo>

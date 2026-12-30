@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="menu_demo_root"
+            name="Management"
+            groups="base.group_user"
+            web_icon="hr,static/description/icon.png"
+            sequence="0"/>
+
+
+         <menuitem
+                id="menu_demo_0"
+                name="demo"
+                action="action_demo"
+                parent="menu_demo_root"
+                groups="base.group_no_one"
+                sequence="64"/>
+     <menuitem
+                id="menu_demo_1"
+                name="products"
+                action="action_plan"
+                parent="menu_demo_root"
+                groups="base.group_no_one"
+                sequence="164"/>
+
+
+    </data>
+</odoo>

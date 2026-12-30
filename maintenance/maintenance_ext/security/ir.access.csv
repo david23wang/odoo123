@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_maintenance1,maintenance.udfcateform,maintenance.udfcateform,base.group_user,crud,
+

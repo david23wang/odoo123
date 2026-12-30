@@ -1,0 +1,113 @@
+<odoo>
+    <data noupdate="1">
+        <!-- 下面是设备 -->
+    <record id="equipment_measuring" model="maintenance.equipment.category">
+        <field name="name">测量仪器</field>
+    </record>
+      <record id="equipment_cate1" model="maintenance.equipment.category">
+        <field name="name">巡检仪器</field>
+        <field name="color">3</field>
+    </record>
+
+
+      <record id="equipment__1" model="maintenance.equipment">
+            <field name="name">巡检仪1</field>
+            <field name="category_id" ref="equipment_cate1"/>
+            <field name="owner_user_id" ref="base.user_admin"/>
+            <field name="technician_user_id" ref="base.user_admin"/>
+            <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+            <field name="serial_no">XJ/123/CN000001</field>
+            <field name="model">XJ TS16</field>
+        </record>
+     <record id="equipment__2" model="maintenance.equipment">
+            <field name="name">巡检仪2</field>
+            <field name="category_id" ref="equipment_cate1"/>
+            <field name="owner_user_id" ref="base.user_admin"/>
+            <field name="technician_user_id" ref="base.user_admin"/>
+            <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+            <field name="serial_no">XJ/123/CN000002</field>
+            <field name="model">XJ TS16</field>
+        </record>
+
+
+
+     
+      
+    <record id="equip_0" model="maintenance.equipment">
+        <field name="name">水准仪</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000002</field>
+        <field name="model">Leica DNA03</field>
+    </record>
+
+    <record id="equip_1" model="maintenance.equipment">
+        <field name="name">三脚架</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000003</field>
+        <field name="model">Leica GST120-9</field>
+    </record>
+
+
+    <record id="equip_2" model="maintenance.equipment">
+        <field name="name">水准尺</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000006</field>
+        <field name="model">3m 铟钢尺</field>
+    </record>
+
+    <record id="equip_3" model="maintenance.equipment">
+        <field name="name">棱镜</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000017</field>
+        <field name="model">Leica GPR1</field>
+    </record>
+
+    <record id="equip_4" model="maintenance.equipment">
+        <field name="name">CPII 基座</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000020</field>
+        <field name="model">CPII 基座</field>
+    </record>
+
+    <record id="equip_5" model="maintenance.equipment">
+        <field name="name">高程连接杆</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000021</field>
+        <field name="model">高程连接杆</field>
+    </record>
+
+    <record id="equip_6" model="maintenance.equipment">
+        <field name="name">平面连接杆</field>
+        <field name="category_id" ref="equipment_measuring"/>
+        <field name="owner_user_id" ref="base.user_admin"/>
+        <field name="technician_user_id" ref="base.user_admin"/>
+        <field name="assign_date" eval="time.strftime('%Y-%m-10')"/>
+        <field name="serial_no">SV/122/CN000024</field>
+        <field name="model">平面连接杆</field>
+    </record>
+
+
+
+    </data>
+</odoo>
+
+
+

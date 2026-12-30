@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+         <record id="data_category_1" model="hr.udfcategory">
+            <field name="name">人身保险</field>
+            <field name="code">CON001</field>
+            <field name="tp">劳务外协类</field>
+            <field name="color">1</field>
+            <field name="sequence">11</field>
+            <field name="defaultflag" eval="True"/>
+        </record>
+   
+
+    </data>
+</odoo>

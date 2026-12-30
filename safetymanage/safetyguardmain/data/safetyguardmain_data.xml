@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="seq_safetymanage_task" model="ir.sequence">
+            <field name="name">Safety Management Task</field>
+            <field name="code">safetymanage.task</field>
+            <field name="prefix">%(year)s</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_accessdooor_task" model="ir.sequence">
+            <field name="name">Access door no</field>
+            <field name="code">safetymanage.accessdoorno</field>
+            <field name="prefix">%(year)s%(month)s</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+    <record id="seq_safetymanage_constructionplan" model="ir.sequence">
+            <field name="name">constructionplan</field>
+            <field name="code">safetymanage.constructionplan</field>
+            <field name="prefix">%(y)s</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+        <record id="seq_range_safetymanage_constructionplan_2027" model="ir.sequence.date_range">
+            <field name="sequence_id" ref="seq_safetymanage_constructionplan"/>
+            <field name="date_from">2027-01-01</field>
+            <field name="date_to">2027-12-31</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <record id="ir_cron_inspect_routinesafety" model="ir.cron">
+            <field name="name">Safety: routine safety inspection</field>
+            <field name="model_id" ref="model_safetyguardmain_actiontask"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_inspect_routine_safety()</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+
+
+        <record id="seq_safetymanage_plantp" model="ir.sequence">
+            <field name="name">plantp</field>
+            <field name="code">safetymanage.plantp</field>
+            <field name="prefix"></field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+
+
+    </data>
+</odoo>

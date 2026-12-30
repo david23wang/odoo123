@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+      <record id="action_demo_form" model="ir.ui.view">
+            <field name="name">form</field>
+            <field name="model">kfaddon.demo</field>
+            <field name="arch" type="xml">
+                <form string="线路"   >
+      
+                    <field name="id" optional="hide"/>                    
+
+                    <field name="name"/>
+                     <field name="signature" widget="custom_signature"/>
+           
+             </form>
+            </field>
+        </record>
+
+
+
+        <record id="action_demo_tree" model="ir.ui.view">
+            <field name="name">list</field>
+            <field name="model">kfaddon.demo</field>
+            <field name="arch" type="xml">
+                <list string="线路"  >
+                    <field name="id" optional="hide"/>                    
+
+                    <field name="name"/>
+                     
+           
+             </list>
+            </field>
+        </record>
+
+
+
+
+        <record id="action_demo" model="ir.actions.act_window">
+            <field name="name">线路</field>
+            <field name="res_model">kfaddon.demo</field>
+            <field name="view_mode">list,form</field>
+
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+     
+            </field>
+        </record>
+
+
+
+<record id="view_plan_order_form" model="ir.ui.view">
+    <field name="name">pform</field>
+    <field name="model">kfaddon.plan.order</field>
+    <field name="arch" type="xml">
+        <form string="计划单">
+            <sheet>
+                <group>
+                    <field name="name"/>                  
+                      <field name="company_id"/>
+                      <field name="state"/>
+
+                    <field name="partner_id"/>
+                </group>
+              <field name="line_ids">
+    <list editable="bottom">
+        <control>
+            <button name="action_add_from_catalog"
+                    type="object"
+                    string="Catalog"
+                    class="px-4 btn-link"
+                    context="{'order_id': parent.id}"/>
+        </control>
+        <field name="product_id"/>
+                <field name="uom_id"/>
+
+        <field name="quantity"/>
+    </list>
+</field>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+
+        <record id="action_plan" model="ir.actions.act_window">
+            <field name="name">线路</field>
+            <field name="res_model">kfaddon.plan.order</field>
+            <field name="view_mode">form</field>
+
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+     
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

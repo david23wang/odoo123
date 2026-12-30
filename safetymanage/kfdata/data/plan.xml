@@ -1,0 +1,911 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+    <!-- data_plan_01  ~ data_plan_20 共20条，日期2026‑10‑08至2026‑11‑01 -->
+    <record id="data_plan_01" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True"/>
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026, 10, 8, 22, 30, 0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">本次开展路基边坡杂草清理作业，同步疏通沿线排水设施，排查坡面裂缝及溜塌隐患。作业前做好现场安全防护设置，确认邻线行车情况，落实防护人员岗位职责，严格按照封锁计划组织施工，杜绝侵限风险，完工后做好现场清理与设备状态复核确认。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+
+    <!-- 劳务公司 -->
+  <record id="data_plan_01_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+
+      
+    </record>
+    <!-- 料 -->
+
+    <record id="data_plan_01_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="product_id" ref="kfdata.product_01" />
+
+     
+        <field name="product_qty">10</field>
+
+      
+    </record>
+    <!-- 设备 -->
+  
+
+    <record id="data_plan_01_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+
+        <field name="equipment_qty">1</field>
+      
+    </record>
+
+
+    <record id="data_plan_01_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+
+        <field name="equipment_qty">1</field>
+      
+    </record>
+
+
+    <record id="data_plan_01_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <record id="data_plan_01_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_01_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_01_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_01" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+
+
+
+
+
+    <!-- data_plan_02 -->
+    <record id="data_plan_02" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026, 10, 9, 22, 30, 0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">开展桥梁支座检查维护作业，对支座螺栓逐一紧固，检查支座垫板有无开裂偏移现象。高空作业人员佩戴安全防护用具，安排专人监护，严格执行登销记制度，作业完成后仔细清点工机具，防止物件遗留桥面威胁列车通行安全。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_02_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_02_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_02_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_02_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_02_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_02_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_02_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_02_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_02" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">1</field>
+    </record>
+
+    <!-- data_plan_03 -->
+    <record id="data_plan_03" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026, 10,10, 22, 30, 0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">路桥过渡段设备排查整治，重点检查路基沉降、桥台回填部位各类病害。作业期间加强列车动态瞭望，防护人员坚守岗位，发现异常立即通知现场停止作业。整治完毕做好记录归档，对发现病害建立台账跟踪后续处置工作。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_03_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_03_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_03_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_03_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_03_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_03_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_03_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_03_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_03" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <!-- data_plan_04 -->
+    <record id="data_plan_04" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,11,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">路隧结合部位开展巡检维护，清理洞口周边危石杂草，检查排水系统是否通畅。隧道口作业环境复杂，强化来车预警管控，严禁人员机具侵入限界。作业结束全面检查现场，确认无工具物料遗留后方可销记撤离作业地点。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_04_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_04_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_04_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_04_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_04_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_04_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_04_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_04_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_04" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">3</field>
+    </record>
+
+    <!-- data_plan_05 -->
+    <record id="data_plan_05" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,12,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">桥隧地段综合病害排查，对拱部、边墙、桥面附属设施逐项检查记录。该地段多线并行邻线行车风险高，所有人员服从防护指挥，机具摆放远离行车限界，排查形成完整台账，对重点病害安排后续闭环整治工作。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_05_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_05_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_05_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_05_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_05_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_05_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_05_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_05_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_05" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">1</field>
+    </record>
+
+    <!-- data_plan_06 -->
+    <record id="data_plan_06" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,13,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">开展隧道内部衬砌巡检作业，检查有无开裂剥落、渗水漏水病害。隧道内光线不足，作业前确认通风照明设备状态良好，全员佩戴防护用品，严格执行封锁作业要求，完工清点人员工器具确认安全后撤离现场。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_06_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_06_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_06_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_06_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_06_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_06_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_06_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_06_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_06" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <!-- data_plan_07 -->
+    <record id="data_plan_07" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,14,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">路基排水沟清淤疏通作业，清除沟内杂草淤积泥土，保障排水通畅，防止雨水冲刷路基造成边坡失稳。作业时注意瞭望列车，防护员不间断传递行车信息，严禁人员机具侵入限界，完工对排水效果进行现场复核确认。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_07_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_07_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_07_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_07_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_07_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_07_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_07_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_07_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_07" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <!-- data_plan_08 -->
+    <record id="data_plan_08" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,15,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">桥梁桥面附属设施养护，清理桥面垃圾杂物，检查伸缩装置有无卡滞破损。高空桥面作业做好防坠落措施，工机具做好绑扎防护。严格执行天窗作业流程，作业完毕清理桥面，不得遗留任何杂物威胁列车运行安全。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_08_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_08_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_08_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_08_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_08_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_08_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_08_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_08_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_08" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">1</field>
+    </record>
+
+    <!-- data_plan_09 -->
+    <record id="data_plan_09" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,16,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">路桥过渡段沉降观测与病害处置，重点观察路基与桥台衔接位置变形情况。作业落实安全防护体系，防护人员到位履职，观测数据如实记录，发现异常病害第一时间上报，按照流程开展后续处置保障线路设备稳定。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_09_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_09_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_09_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_09_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_09_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_09_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_09_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_09_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_09" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">3</field>
+    </record>
+
+    <!-- data_plan_10 -->
+    <record id="data_plan_10" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,17,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">路隧洞口危石排查清理，对山坡松动石块进行处置消除落石侵限隐患。洞口瞭望条件有限，强化两端安全防护，作业机具统一管理防止滚落线路。清理完毕全面检查坡面，做好病害标记建立隐患跟踪管理台账。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_10_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_10_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_10_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_10_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_10_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_10_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_10_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_10_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_10" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <!-- data_plan_11 -->
+    <record id="data_plan_11" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,18,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">桥隧地段排水系统专项整治，疏通桥隧各类泄水孔，处理堵塞积水点位。多线并行区域作业风险较高，严格划分作业边界，防护员实时传递行车信息，整治完成检验排水效果，对失效构件登记安排后续更换维修。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_11_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_11_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_11_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_11_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_11_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_11_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_11_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_11_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_11" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <!-- data_plan_12 -->
+    <record id="data_plan_12" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,19,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">隧道渗漏水病害检查处置，查找渗水点位记录渗漏规模。隧道作业保证通风照明，人员配齐防护用品，天窗点内有序开展作业严禁超范围施工。作业结束清点全部人员工具，确认设备状态正常再办理销记手续。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_12_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_12_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_12_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_12_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_12_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_12_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_12_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_12_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_12" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+    <!-- data_plan_13 -->
+    <record id="data_plan_13" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,20,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">开展路基坡面防护设施养护，检查护坡骨架有无破损脱落，及时清理坡面杂草灌木。作业严格落实天窗点安全管控，防护人员到位履职时刻关注列车动态，完工复查现场消除边坡失稳各类安全隐患。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_13_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_13_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_13_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_13_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_13_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_13_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_13_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_13_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_13" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">1</field>
+    </record>
+
+    <!-- data_plan_14 -->
+    <record id="data_plan_14" model="safetyguardmain.constructionplan">
+        <field name="Responsible_id" ref="kfdata.upstream_partner_1" />
+        <field name="regional_project_office_id" ref="kfdata.res_partner_emp_0" />
+        <field name="project_shift_leader_ids" eval="[(6,0,[ref('kfdata.emp_project_3')])]" />
+        <field name="project_gatekeeping_ids" eval="[(6,0,[ref('kfdata.emp_1')])]" />
+        <field name="cate_id" ref="safetyguardmain.demo_category_1" />
+        <field name="construction_basic_type">1</field>
+        <field name="accessdoor_same_flag" eval="True" />
+        <field name="accessdoor_in_id" ref="kfdata.accessdoor_0" />
+        <field name="accessdoor_out_id" ref="kfdata.accessdoor_0" />
+        <field name="construction_date" eval="datetime(2026,10,21,22,30,0)" />
+        <field name="location_ids" eval="[(6,0,[ref('kfdata.operationlocation_demo_1'),ref('kfdata.operationlocation_demo_2')])]" />
+        <field name="line_name" ref="kfdata.railline_0" />
+        <field name="start_chainage" >K340</field>
+        <field name="end_chainage" >K341</field>
+        <field name="constructionplan_note">桥梁墩台基础病害排查，检查墩身裂纹、基础冲刷等情况。桥下作业做好安全隔离，高空作业佩戴全套防护装备，工机具落实防坠落保护。排查数据完整归档，重大隐患第一时间上报，保障桥梁结构安全稳定。</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+    <record id="data_plan_14_hr_00" model="safetyguardmain.constructionplan.hrline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="partner_id" ref="kfdata.prov_partner_1" />
+        <field name="contact_id" ref="kfdata.prov_partner_1_001" />
+        <field name="product_id" ref="kfdata.service_product" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_14_pro_00" model="safetyguardmain.constructionplan.proline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="product_id" ref="kfdata.product_01" />
+        <field name="product_qty">10</field>
+    </record>
+    <record id="data_plan_14_equip_00" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="equipment_id" ref="kfdata.equipment__1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_14_equip_01" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="equipment_id" ref="kfdata.equip_0" />
+        <field name="equipment_qty">1</field>
+    </record>
+    <record id="data_plan_14_equip_02" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="equipment_id" ref="kfdata.equip_1" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_14_equip_03" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="equipment_id" ref="kfdata.equip_2" />
+        <field name="equipment_qty">2</field>
+    </record>
+    <record id="data_plan_14_equip_04" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="equipment_id" ref="kfdata.equip_3" />
+        <field name="equipment_qty">3</field>
+    </record>
+    <record id="data_plan_14_equip_05" model="safetyguardmain.constructionplan.equipmentline">
+        <field name="plan_id" ref="kfdata.data_plan_14" />
+        <field name="equipment_id" ref="kfdata.equip_4" />
+        <field name="equipment_qty">2</field>
+    </record>
+
+  
+
+
+
+
+
+
+
+    </data>
+
+</odoo>

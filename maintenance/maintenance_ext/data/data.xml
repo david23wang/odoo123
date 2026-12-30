@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_category_1" model="hr.udfcategory">
+            <field name="name">设备合格证</field>
+            <field name="code">DEV001</field>
+            <field name="tp">设备类</field>
+            <field name="color">1</field>
+            <field name="sequence">10</field>
+            <field name="defaultflag" eval="True"/>
+        </record>
+        
+        <record id="demo_category_2" model="hr.udfcategory">
+            <field name="name">机动车登记证书</field>
+            <field name="code">DEV002</field>
+            <field name="tp">设备类</field>
+            <field name="color">1</field>
+            <field name="sequence">11</field>
+            <field name="defaultflag" eval="False"/>
+        </record>
+
+
+    </data>
+</odoo>

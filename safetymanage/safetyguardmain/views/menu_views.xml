@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+            id="menu_safety_root"
+            name="Safety Management"
+            groups="base.group_user"
+            web_icon="hr,static/description/icon.png"
+            sequence="185"/>
+
+        <menuitem
+            id="menu_safety_main"
+            name="Safety"
+            parent="menu_safety_root"
+            sequence="0"/>
+
+        <menuitem
+            id="menu_safetyrecord1"
+            name="台帐"
+            parent="menu_safety_root"
+            sequence="2"/>
+             <menuitem
+                id="menu_safetyrecord"
+                name="人机料"
+                parent="menu_safetyrecord1"
+                sequence="0"/>
+
+        <menuitem
+                id="menu_record_1"
+                name="职工"
+                action="hr.hr_employee_public_action"
+                parent="menu_safetyrecord"
+                sequence="1"/>
+          <menuitem
+                id="menu_record_2"
+                name="外协人员"
+                action="contacts.action_contacts"
+                parent="menu_safetyrecord"
+                sequence="2"/> 
+           <menuitem
+                id="menu_record_3"
+                name="设备"
+                action="maintenance.hr_equipment_action"
+                parent="menu_safetyrecord"
+                sequence="3"/> 
+            <menuitem
+                id="menu_safetyrecord2_0"
+                name="环境"
+                parent="menu_safetyrecord1"
+                sequence="5"/>
+
+            <menuitem
+                id="menu_safetyrecord2_1"
+                name="作业地点"
+                action="action_safetyguardmain_operationloc"
+                parent="menu_safetyrecord2_0"
+                sequence="0"/>
+        <menuitem
+            id="menu_safetyrecord5"
+            name="常态管理"
+            parent="menu_safety_root"
+            sequence="5"/>
+             <menuitem
+                id="menu_safetyrecord5sub"
+                name="人机料"
+                parent="menu_safetyrecord5"
+                sequence="0"/>
+                       <menuitem
+                        id="menu_safetyrecord5sub_1"
+                        name="培训考核"
+                        action="emp_skillext.hr_training_action"
+                        parent="menu_safetyrecord5sub"
+                        sequence="0"/>
+            <menuitem
+                id="menu_safetyrecord10sub"
+                name="作业管理"
+                parent="menu_safetyrecord5"
+                sequence="10"/>
+                    <menuitem
+                        id="menu_safetyrecord10sub_1"
+                        name="作业计划"
+                        action="action_safetyguardmain_plan"
+                        parent="menu_safetyrecord10sub"
+                        sequence="0"/>
+                    <menuitem
+                        id="menu_safetyrecord10sub_10"
+                        name="计划管理"
+                        action="action_plantp"
+                        parent="menu_safetyrecord10sub"
+                        sequence="10"/>
+
+
+        <menuitem
+            id="menu_safety_configuration"
+            name="Configuration"
+            parent="menu_safety_root"
+            groups="base.group_user"
+            sequence="100"/>
+
+
+
+
+            <menuitem
+                id="menu_config_1"
+                name="设置"
+                action="safetymanage_config_settings_action"
+                parent="menu_safety_configuration"
+                sequence="1"/>
+
+             <menuitem
+                id="menu_config_10"
+                name="通道门管理"
+                action="action_accessdoor"
+                parent="menu_safety_configuration"
+                sequence="10"/>
+            <menuitem
+                id="menu_config_19"
+                name="线路管理"
+                action="action_railline"
+                parent="menu_safety_configuration"
+                sequence="19"/>
+                
+
+            <menuitem
+                id="menu_config_28"
+                name="扩展安全信息类型"
+                action="emp_ext.open_udfcategory_action_form"
+                parent="menu_safety_configuration"
+                groups="base.group_no_one"
+                sequence="28"/>
+            <menuitem
+                id="menu_config_37"
+                name="人员安全信息扩展列表"
+                action="emp_ext.open_hrudfcategory_action_form"
+                parent="menu_safety_configuration"
+                groups="base.group_no_one"
+                sequence="37"/>
+
+         <menuitem
+                id="menu_config_46"
+                name="外协人员安全信息扩展列表"
+                action="contact_ext.open_contact_action_form"
+                parent="menu_safety_configuration"
+                groups="base.group_no_one"
+                sequence="46"/>
+
+         <menuitem
+                id="menu_config_55"
+                name="设备安全信息扩展列表"
+                action="maintenance_ext.open_equipment_action_form"
+                parent="menu_safety_configuration"
+                groups="base.group_no_one"
+                sequence="55"/>
+
+
+
+    </data>
+</odoo>

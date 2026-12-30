@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+   
+        <record id="action_railline_tree" model="ir.ui.view">
+            <field name="name">list</field>
+            <field name="model">safetyguardmain.railline</field>
+            <field name="arch" type="xml">
+                <list string="线路"  editable="bottom" >
+                    <field name="id" optional="hide"/>                    
+
+                    <field name="name"/>
+                    <field name="start_chainage"/>
+                    <field name="end_chainage"/>               
+           
+             </list>
+            </field>
+        </record>
+
+
+
+
+        <record id="action_railline" model="ir.actions.act_window">
+            <field name="name">线路</field>
+            <field name="res_model">safetyguardmain.railline</field>
+            <field name="view_mode">list</field>
+
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                </p>
+     
+            </field>
+        </record>
+
+    </data>
+</odoo>

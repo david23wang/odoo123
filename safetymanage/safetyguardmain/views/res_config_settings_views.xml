@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.safetymanage</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="71"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="safetyguardmain" string="safetyguardmain" name="safetyguardmain" groups="base.group_user">
+            
+                    <block title="安全管理" name="safetymanage_setting_container">
+                        <setting company_dependent="1"  id="safetymanage_setting" title="paramenter of Safetymanage" string="配置项">
+
+                                <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="safety_api_url" class="col-3 col-lg-3 o_light_label"/>
+                                    <field name="safety_api_url" />
+                                </div>
+                                <div class="mt16 row">
+                                    <label for="pay_invoices_online1" class="col-3 col-lg-3 o_light_label"/>
+                                    <field name="pay_invoices_online1" />
+                                </div>
+                                <div class="mt16 row">
+                                    <!-- bg -->
+                                    <label for="equipment_category_id"/>
+                                    <div class="text-muted">
+                                        巡检仪时默认使用的类别
+                                    </div>
+                                    <field name="equipment_category_id"/>
+                                    <!-- ed -->
+                                </div>
+                            </div>
+
+                        </setting>
+                        
+                </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="safetymanage_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module' : 'safetyguardmain'}</field>
+    </record>
+
+</odoo>

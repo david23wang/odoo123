@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_100,kfaddon.demo,kfaddon.demo,base.group_user,crud,
+access_101,kfaddon.plan.order,kfaddon.plan.order,base.group_user,crud,
+access_102,kfaddon.plan.order.line,kfaddon.plan.order.line,base.group_user,crud,

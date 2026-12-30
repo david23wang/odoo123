@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+       <record id="hr_udfcategory_form_view" model="ir.ui.view">
+        <field name="name">hr.udfcategory.form</field>
+        <field name="model">hr.udfcategory</field>
+        <field name="arch" type="xml">
+            <form string=" category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="tp"/>
+
+                        <field name="code"/>
+                        <field name="defaultflag"/>
+
+                        <field name="alertflag"/>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+     </record>
+
+    <record id="hr_udfcategory_list_view" model="ir.ui.view">
+        <field name="name">hr.udfcategory.list</field>
+        <field name="model">hr.udfcategory</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <list string="分类" default_order = "tp">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="sequence" widget="handle"/>
+                <field name="color" widget="color_picker" optional="show"/>
+
+                <field name="tp" />
+                <field name="code" />
+                <field name="defaultflag" />
+                        <field name="alertflag"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="open_udfcategory_action_form" model="ir.actions.act_window">
+        <field name="name">扩展安全信息类型</field>
+        <field name="res_model">hr.udfcategory</field>
+       
+        <field name="view_mode">list,form</field>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new   category
+            </p>
+        </field>
+    </record>
+
+
+<record id="hr_udfcateform_list_view" model="ir.ui.view">
+        <field name="name">hr.udfcateform.list</field>
+        <field name="model">hr.udfcateform</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <list string="分类" default_order = "tp"  create="false">
+                <field name="name" />
+                <field name="cate_id" />
+
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="employee_id" />
+                <field name="tp" />
+                <field name="udfval" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="date_warnflag" />
+
+                <field name="att_file"  widget="binary"/>
+
+            </list>
+        </field>
+    </record>
+
+<record id="open_hrudfcategory_action_form" model="ir.actions.act_window">
+        <field name="name">人员自定义明细</field>
+        <field name="res_model">hr.udfcateform</field>
+
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="hr_udfcateform_list_view"/>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new   category
+            </p>
+        </field>
+    </record>
+
+
+</odoo>
